@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="586" viewBox="0 0 1200 586" role="img" aria-labelledby="title description">
+<title id="title">Pavement maintenance: engineering data to operational routes</title>
+<desc id="description">Road inspection and distress records are processed into treatment-specific tasks, mapped to the road network, and recorded with entry and exit locations. The repository provides Python preparation modules. The paper develops an entry-maintenance-exit service representation, VRPTW and branch-and-price scheduling model. Its case study converts 16 planned projects to 89 grouped tasks and 97 executable service entities.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#497b8a"/></marker></defs>
+<rect width="1200" height="586" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="32" y="44" font-size="31" fill="#18384d" font-weight="700">Engineering data → operational routes</text>
+<text x="32" y="78" font-size="21" fill="#526879">Task generation, road-network mapping and execution scheduling</text>
+<text x="32" y="126" font-size="17" fill="#497b8a" font-weight="700">PYTHON PREPARATION MODULES</text>
+<text x="908" y="126" font-size="17" fill="#7b6756" font-weight="700">PAPER SCHEDULING MODEL</text>
+<path d="M32 138H876M908 138H1168" stroke="#cad8e1"/>
+<rect x="32" y="163" width="260" height="213" rx="7" fill="#f4f8fa" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="48" y="194" font-size="22" fill="#18384d" font-weight="700">1 / Inspect</text>
+<text x="48" y="233" font-size="23" fill="#18384d" font-weight="700">Engineering records</text>
+<text x="48" y="274" font-size="19" fill="#526879">Condition + distress</text>
+<text x="48" y="306" font-size="19" fill="#526879">Road class + traffic</text>
+<text x="48" y="338" font-size="19" fill="#526879">Milepost intervals</text>
+<path d="M298 270h20" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="324" y="163" width="260" height="213" rx="7" fill="#f4f8fa" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="340" y="194" font-size="22" fill="#18384d" font-weight="700">2 / Generate</text>
+<text x="340" y="233" font-size="23" fill="#18384d" font-weight="700">Maintenance tasks</text>
+<text x="340" y="274" font-size="19" fill="#526879">Treatment + pretreatment</text>
+<text x="340" y="306" font-size="19" fill="#526879">Procedure requirements</text>
+<text x="340" y="338" font-size="19" fill="#526879">Service durations</text>
+<path d="M590 270h20" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="616" y="163" width="260" height="213" rx="7" fill="#f4f8fa" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="632" y="194" font-size="22" fill="#18384d" font-weight="700">3 / Locate</text>
+<text x="632" y="233" font-size="23" fill="#18384d" font-weight="700">Road-network inputs</text>
+<text x="632" y="274" font-size="19" fill="#526879">Milepost coordinates</text>
+<text x="632" y="306" font-size="19" fill="#526879">Directed shortest paths</text>
+<text x="632" y="338" font-size="19" fill="#526879">Task entry / exit points</text>
+<path d="M882 270h20" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<rect x="908" y="163" width="260" height="213" rx="7" fill="#fbf8f4" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="924" y="194" font-size="22" fill="#18384d" font-weight="700">4 / Schedule</text>
+<text x="924" y="233" font-size="23" fill="#18384d" font-weight="700">Operational routes</text>
+<text x="924" y="274" font-size="19" fill="#526879">VRPTW formulation</text>
+<text x="924" y="306" font-size="19" fill="#526879">Branch-and-price</text>
+<text x="924" y="338" font-size="19" fill="#526879">Work-hour policies</text>
+<path d="M32 414H1168" stroke="#cad8e1"/>
+<text x="32" y="450" font-size="17" fill="#497b8a" font-weight="700">CASE STUDY IN THE PAPER</text>
+<text x="32" y="514" font-size="48" fill="#18384d" font-weight="700">16</text>
+<text x="124" y="510" font-size="22" fill="#18384d">planned projects</text>
+<path d="M362 496h38" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="424" y="514" font-size="48" fill="#18384d" font-weight="700">89</text>
+<text x="516" y="510" font-size="22" fill="#18384d">grouped tasks</text>
+<path d="M754 496h38" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="816" y="514" font-size="48" fill="#18384d" font-weight="700">97</text>
+<text x="908" y="510" font-size="22" fill="#18384d">executable entities</text>
+<text x="32" y="559" font-size="20" fill="#526879">Lane- or carriageway-specific copies connect grouped tasks to executable service entities.</text></g>
+</svg>

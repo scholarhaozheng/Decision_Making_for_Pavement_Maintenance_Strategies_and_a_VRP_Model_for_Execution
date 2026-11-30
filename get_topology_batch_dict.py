@@ -111,9 +111,9 @@ def process_point_pair(args):
 
     coords={}
     coords[point_1['ori_point_index']] = [G_simple.nodes[origin_node_1]['x'], G_simple.nodes[origin_node_1]['y']]
-    coords[point_1['des_point_index']] = [G_simple.nodes[destination_node_1]['x'], G_simple.nodes[origin_node_1]['y']]
+    coords[point_1['des_point_index']] = [G_simple.nodes[destination_node_1]['x'], G_simple.nodes[destination_node_1]['y']]
     coords[point_2['ori_point_index']] = [G_simple.nodes[origin_node_2]['x'], G_simple.nodes[origin_node_2]['y']]
-    coords[point_2['des_point_index']] = [G_simple.nodes[destination_node_2]['x'], G_simple.nodes[origin_node_2]['y']]
+    coords[point_2['des_point_index']] = [G_simple.nodes[destination_node_2]['x'], G_simple.nodes[destination_node_2]['y']]
 
     new_pairs = [
         (point_1['ori_point_index'], point_2['ori_point_index'], origin_node_1, origin_node_2),
@@ -170,8 +170,10 @@ def main():
 
     point_pairs = [(point_1, point_2, G_simple, depot_index, nearest_node_depot) for point_1 in flattened_data for point_2 in flattened_data]
 
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        results = list(tqdm(executor.map(process_point_pair, point_pairs), total=len(point_pairs), desc="计算点对最近节点"))
+    # Endpoint attachment mutates the graph and allocates node IDs. Finish it
+    # before parallel shortest-path queries read the resulting graph.
+    results = [process_point_pair(args) for args in
+               tqdm(point_pairs, total=len(point_pairs), desc="计算点对最近节点")]
 
     for new_nodes, new_pairs, coords in results:
         all_nodes.update(new_nodes)
@@ -215,11 +217,11 @@ def main():
     with open(paths_set_path, 'wb') as f:
         pickle.dump(paths_set, f)
 
-    topology_dict_path = f'pkl{os.sep}topology_dict1.pkl'
+    topology_dict_path = f'pkl{os.sep}topology_dict.pkl'
     with open(topology_dict_path, 'wb') as f:
         pickle.dump(topology_dict, f)
 
-    coords_dict_path = f'pkl{os.sep}coords_dict1.pkl'
+    coords_dict_path = f'pkl{os.sep}coords_dict.pkl'
     with open(coords_dict_path, 'wb') as f:
         pickle.dump(coords_dict, f)
 

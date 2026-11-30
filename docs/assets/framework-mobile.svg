@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1110" viewBox="0 0 420 1110" role="img" aria-labelledby="title description">
+<title id="title">Pavement maintenance: engineering data to operational routes</title>
+<desc id="description">Road inspection and distress records are processed into treatment-specific tasks, mapped to the road network, and recorded with entry and exit locations. The repository provides Python preparation modules. The paper develops an entry-maintenance-exit service representation, VRPTW and branch-and-price scheduling model. Its case study converts 16 planned projects to 89 grouped tasks and 97 executable service entities.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#497b8a"/></marker></defs>
+<rect width="420" height="1110" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="20" y="36" font-size="27" fill="#18384d" font-weight="700">Engineering data to</text>
+<text x="20" y="69" font-size="27" fill="#18384d" font-weight="700">operational routes</text>
+<text x="20" y="108" font-size="18" fill="#497b8a" font-weight="700">Python preparation modules</text>
+<rect x="20" y="128" width="380" height="147" rx="7" fill="#f4f8fa" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="38" y="159" font-size="21" fill="#18384d" font-weight="700">1 / Inspect · Engineering records</text>
+<text x="38" y="194" font-size="21" fill="#526879">Condition + distress</text>
+<text x="38" y="223" font-size="21" fill="#526879">Road class + traffic</text>
+<text x="38" y="252" font-size="21" fill="#526879">Milepost intervals</text>
+<path d="M210 277v22" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="20" y="307" width="380" height="147" rx="7" fill="#f4f8fa" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="38" y="338" font-size="21" fill="#18384d" font-weight="700">2 / Generate · Maintenance tasks</text>
+<text x="38" y="373" font-size="21" fill="#526879">Treatment + pretreatment</text>
+<text x="38" y="402" font-size="21" fill="#526879">Procedure requirements</text>
+<text x="38" y="431" font-size="21" fill="#526879">Service durations</text>
+<path d="M210 456v22" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="20" y="486" width="380" height="147" rx="7" fill="#f4f8fa" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="38" y="517" font-size="21" fill="#18384d" font-weight="700">3 / Locate · Road-network inputs</text>
+<text x="38" y="552" font-size="21" fill="#526879">Milepost coordinates</text>
+<text x="38" y="581" font-size="21" fill="#526879">Directed shortest paths</text>
+<text x="38" y="610" font-size="21" fill="#526879">Task entry / exit points</text>
+<path d="M210 635v13" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text x="20" y="680" font-size="18" fill="#7b6756" font-weight="700">Paper scheduling model</text>
+<rect x="20" y="685" width="380" height="147" rx="7" fill="#fbf8f4" stroke="#cad8e1" stroke-width="1.5"/>
+<text x="38" y="716" font-size="21" fill="#18384d" font-weight="700">4 / Schedule · Operational routes</text>
+<text x="38" y="751" font-size="21" fill="#526879">VRPTW formulation</text>
+<text x="38" y="780" font-size="21" fill="#526879">Branch-and-price</text>
+<text x="38" y="809" font-size="21" fill="#526879">Work-hour policies</text>
+<path d="M20 842H400" stroke="#cad8e1"/>
+<text x="20" y="875" font-size="22" fill="#18384d" font-weight="700">Case study in the paper</text>
+<text x="20" y="918" font-size="34" fill="#18384d" font-weight="700">16</text>
+<text x="85" y="916" font-size="22" fill="#18384d">planned projects</text>
+<path d="M40 929v19" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="20" y="982" font-size="34" fill="#18384d" font-weight="700">89</text>
+<text x="85" y="980" font-size="22" fill="#18384d">grouped tasks</text>
+<path d="M40 993v19" fill="none" stroke="#497b8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="20" y="1046" font-size="34" fill="#18384d" font-weight="700">97</text>
+<text x="85" y="1044" font-size="22" fill="#18384d">executable entities</text>
+<text x="20" y="1087" font-size="19" fill="#526879">With lane / carriageway copies</text></g>
+</svg>

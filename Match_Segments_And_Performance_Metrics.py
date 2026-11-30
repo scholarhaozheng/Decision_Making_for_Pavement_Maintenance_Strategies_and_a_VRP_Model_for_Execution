@@ -2,40 +2,27 @@ import pandas as pd
 import numpy as np
 
 """
-Problem Description:
+Select road inspections from the first worksheet and summarize their attributes.
 
-Filter the road segment data from the given Excel file based on specified conditions and calculate performance metrics and summary values from the filtered results. The detailed requirements are as follows:
+Records match the requested route and overlap [start_kp, end_kp], including
+boundary contact. If no interval overlaps, use the nearest starting milepost
+on that same route.
 
-Filter Criteria:
-- Filter the rows that satisfy the following conditions:
-  - The Route Number equals the specified `line_name`.
-  - The Starting Milepost is greater than or equal to `start_kp`.
-  - The Ending Milepost is less than or equal to `end_kp`.
+The summary takes each configured condition indicator's minimum nonzero,
+nonmissing value, sums the configured distress quantities, and selects the
+lowest numeric grade (Excellent=1, Good=2, Average=3, Poor=4). Other attributes
+come from the first selected record. These aggregation rules are shared with
+the task-preparation pipeline.
 
-File 1:
-- Save the complete filtered results (including all columns) as File 1.
-- Also, convert the File 1 data into a list of dictionaries for further processing or display.
-
-File 2:
-- Based on the filtered results, generate statistical results according to the following rules:
-  For the following indicators: Damage Rate (DR), PCI, IRI, RQI, RD, RDI, WR, PWI, PB, PBI, PQI:
-    - Compute the minimum value for each column (ignoring 0 and NaN values).
-  For Evaluation Grade:
-    - Convert the grade into a numeric representation (Excellent > Good > Average > Poor) and take the minimum value (i.e. highest priority). If all values are NaN, return None.
-  For the following columns (see the `sum_cols` list below): Converted Damaged Area, Total Damaged Area, Minor Alligator Cracking, Moderate Alligator Cracking, Severe Alligator Cracking, etc.:
-    - Compute the sum for each column, ignoring NaN and empty values.
-  For all other unspecified columns:
-    - Retain the data from the first row of the filtered results.
-- Save the result as File 2, and convert it into a dictionary where:
-  - The keys are the values from the "Indicator" column (e.g. Damage Rate (DR), PCI, etc.).
-  - The values are the corresponding data from the "Value" column.
-
-Return:
-- file1_dict: The File 1 data as a list of dictionaries, with each row represented as a dictionary.
-- file2_dict: The File 2 data as a dictionary, with the "Indicator" as the key and the "Value" as the value.
+Return the selected records as a list of dictionaries and the summary as an
+indicator-to-value dictionary.
 """
 
 def MatchSegmentsAndPerformanceMetrics(file_path, line_name, start_kp, end_kp):
+    """Summarize overlapping inspections, or the nearest record on the same route.
+
+    Raise ValueError if the requested route has no usable inspection records.
+    """
 
     # Read the Excel file from the first sheet
     detect_indices = pd.read_excel(file_path, sheet_name=0)
@@ -55,11 +42,13 @@ def MatchSegmentsAndPerformanceMetrics(file_path, line_name, start_kp, end_kp):
         print("No matching rows found, searching for the closest matching row...")
         filtered_indices = detect_indices[detect_indices['Route Number'] == line_name]
 
-        if not filtered_indices.empty:
-            closest_idx = (abs(filtered_indices['Starting Milepost'] - start_kp)).idxmin()
-            filtered_data = filtered_indices.loc[[closest_idx]]
-        else:
-            filtered_data = pd.DataFrame()
+        if filtered_indices.empty:
+            raise ValueError(f"No inspection records for route {line_name!r}")
+        distances = (filtered_indices['Starting Milepost'] - start_kp).abs()
+        distances = distances.replace([np.inf, -np.inf], np.nan).dropna()
+        if distances.empty:
+            raise ValueError(f"No valid inspection mileposts for route {line_name!r}")
+        filtered_data = filtered_indices.loc[[distances.idxmin()]]
 
     # Define the list of performance indicator columns for which we will compute the minimum value.
     evaluation_cols = ['Damage Rate (DR)', 'PCI', 'IRI', 'RQI', 'RD', 'RDI', 'WR', 'PWI', 'PB', 'PBI', 'PQI']

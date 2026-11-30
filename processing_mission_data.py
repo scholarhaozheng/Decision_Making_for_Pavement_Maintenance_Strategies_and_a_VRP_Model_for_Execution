@@ -82,33 +82,39 @@ detect_index_path = f'xlsx{os.sep}Detailed Testing Indicators of the City Highwa
 road_MR_missions = {}
 
 def parse_condi_discribe(ori_dic=None, condi_discribe=None):
+    """Parse each side only up to the next side label, retaining other records."""
     patterns = ["mild", "moderate", "severe"]
     targets = [
         "alligator cracking", "cracks", "block cracking", "longitudinal cracks",
         "transverse cracks", "both transverse and longitudinal cracks", "rutting",
         "settlement", "corrugation", "bulging", "potholes", "raveling", "bleeding"
     ]
-    regex = re.compile(rf"({'|'.join(patterns)})\s*([^{'|'.join(targets)}]*?)\s*({'|'.join(targets)})")
+    regex = re.compile(
+        rf"\b({'|'.join(patterns)})\s*([^{'|'.join(targets)}]*?)\s*({'|'.join(targets)})\b",
+        re.IGNORECASE,
+    )
+    condi_detail = ori_dic if ori_dic is not None else {}
+    if not isinstance(condi_discribe, str):
+        return condi_detail
 
-    if ori_dic is not None:
-        condi_detail = ori_dic
+    side_labels = list(re.finditer(r"\b(left\s+side|right\s+side|both\s+sides)\b",
+                                  condi_discribe, re.IGNORECASE))
+    if not side_labels:
+        clauses = [(('left', 'right'), condi_discribe)]
     else:
-        condi_detail = {}
+        clauses = []
+        for index, label in enumerate(side_labels):
+            end = side_labels[index + 1].start() if index + 1 < len(side_labels) else len(condi_discribe)
+            side = label.group().split()[0].casefold()
+            sides = ('left', 'right') if side == 'both' else (side,)
+            clauses.append((sides, condi_discribe[label.end():end]))
 
-    if pd.notna(condi_discribe):
-        if "left side" in condi_discribe:
-            matches = regex.findall(condi_discribe.split("left side", 1)[-1])
-            condi_detail["left"] = [(match[0], match[-1]) for match in matches]
-        if "right side" in condi_discribe:
-            matches = regex.findall(condi_discribe.split("right side", 1)[-1])
-            condi_detail["right"] = [(match[0], match[-1]) for match in matches]
-        if "both sides" in condi_discribe or ("left side" not in condi_discribe and "right side" not in condi_discribe):
-            matches = regex.findall(
-                condi_discribe.split("both sides", 1)[-1] if "both sides" in condi_discribe else condi_discribe
-            )
-            condi_detail["left"] = [(match[0], match[-1]) for match in matches]
-            condi_detail["right"] = [(match[0], match[-1]) for match in matches]
-
+    parsed = {}
+    for sides, text in clauses:
+        matches = [(match[0].casefold(), match[-1].casefold()) for match in regex.findall(text)]
+        for side in sides:
+            parsed.setdefault(side, []).extend(matches)
+    condi_detail.update(parsed)
     return condi_detail
 
 current_key = None
