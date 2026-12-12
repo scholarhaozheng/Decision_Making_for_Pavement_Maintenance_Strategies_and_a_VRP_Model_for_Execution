@@ -63,7 +63,39 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".site-header")) closeMenu();
 });
-window.matchMedia("(min-width: 851px)").addEventListener("change", () => closeMenu());
+window.matchMedia("(min-width: 1051px)").addEventListener("change", () => closeMenu());
+
+const sectionLinks = Array.from(navigation.querySelectorAll('a[href^="#"]'))
+  .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+  .filter(({ section }) => section);
+function markCurrentSection(id) {
+  sectionLinks.forEach(({ link, section }) => {
+    if (section.id === id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+function updateCurrentSection() {
+  const readingLine = Math.max(document.querySelector(".site-header").getBoundingClientRect().bottom + 24, innerHeight * .3);
+  const current = sectionLinks.filter(({ section }) => section.getBoundingClientRect().top <= readingLine).at(-1);
+  markCurrentSection(current?.section.id);
+}
+let sectionFrame;
+function scheduleCurrentSection() {
+  if (sectionFrame) return;
+  sectionFrame = requestAnimationFrame(() => {
+    sectionFrame = undefined;
+    updateCurrentSection();
+  });
+}
+window.addEventListener("scroll", scheduleCurrentSection, { passive: true });
+window.addEventListener("resize", scheduleCurrentSection);
+window.addEventListener("pageshow", scheduleCurrentSection);
+window.addEventListener("hashchange", () => {
+  const target = sectionLinks.find(({ link }) => link.hash === location.hash);
+  if (target) markCurrentSection(target.section.id);
+  else updateCurrentSection();
+});
+updateCurrentSection();
 
 const figureDialog = document.getElementById("figure-dialog");
 const dialogImage = document.getElementById("dialog-image");
@@ -71,31 +103,111 @@ const figureViewport = document.querySelector(".dialog-image-wrap");
 const zoomIn = document.getElementById("zoom-in");
 const zoomOut = document.getElementById("zoom-out");
 const zoomFit = document.getElementById("zoom-fit");
+const zoomOverview = document.getElementById("zoom-overview");
 const zoomLevel = document.getElementById("zoom-level");
 let figureTrigger;
 let figureScale = 1;
+let figureMode = "width";
+let figureLoad = 0;
+let figureReady = false;
+let figureSize;
+let figureResizeFrame;
 
-function setFigureScale(value, resetPosition = false) {
-  const previous = figureScale;
-  figureScale = Math.max(1, Math.min(4, value));
-  const width = figureViewport.clientWidth;
-  const centreX = figureViewport.scrollLeft + width / 2;
-  const centreY = figureViewport.scrollTop + figureViewport.clientHeight / 2;
-  dialogImage.style.setProperty("--figure-width", `${width * figureScale}px`);
+function minimumFigureScale() {
+  return Math.min(1, figureViewport.clientHeight * dialogImage.naturalWidth /
+    (figureViewport.clientWidth * dialogImage.naturalHeight));
+}
+function figureCentre() {
+  if (!figureSize) return { x: .5, y: .5 };
+  return {
+    x: figureSize.width <= figureSize.viewWidth ? .5 :
+      (figureViewport.scrollLeft + figureSize.viewWidth / 2) / figureSize.width,
+    y: figureSize.height <= figureSize.viewHeight ? .5 :
+      (figureViewport.scrollTop + figureSize.viewHeight / 2) / figureSize.height,
+  };
+}
+function setFigureScale(value, resetPosition = false, centre = figureCentre()) {
+  if (!figureReady || !figureDialog.open) return;
+  // Repeat after layout so scrollbar space is included in the fitted width.
+  for (let pass = 0; pass < 3; pass += 1) {
+    const width = figureViewport.clientWidth;
+    const height = figureViewport.clientHeight;
+    if (!width || !height) return;
+    const minimum = minimumFigureScale();
+    figureScale = Math.max(minimum, Math.min(4, figureMode === "overview" ? minimum : value));
+    dialogImage.style.setProperty("--figure-width", `${width * figureScale}px`);
+    if (figureViewport.clientWidth === width && figureViewport.clientHeight === height) break;
+  }
+  const imageBounds = dialogImage.getBoundingClientRect();
+  figureSize = {
+    width: imageBounds.width, height: imageBounds.height,
+    viewWidth: figureViewport.clientWidth, viewHeight: figureViewport.clientHeight,
+  };
   zoomLevel.value = `${Math.round(figureScale * 100)}%`;
-  zoomOut.disabled = figureScale <= 1;
+  zoomOut.disabled = figureScale <= minimumFigureScale() + .000001;
   zoomIn.disabled = figureScale >= 4;
+  zoomFit.disabled = false;
+  if (zoomOverview) zoomOverview.disabled = false;
   figureViewport.scrollTo({
-    left: resetPosition ? 0 : centreX * figureScale / previous - width / 2,
-    top: resetPosition ? 0 : centreY * figureScale / previous - figureViewport.clientHeight / 2,
+    left: resetPosition ? 0 : centre.x * figureSize.width - figureSize.viewWidth / 2,
+    top: resetPosition ? 0 : centre.y * figureSize.height - figureSize.viewHeight / 2,
     behavior: "instant",
   });
 }
-zoomIn.addEventListener("click", () => setFigureScale(figureScale + .5));
-zoomOut.addEventListener("click", () => setFigureScale(figureScale - .5));
-zoomFit.addEventListener("click", () => setFigureScale(1, true));
+function figureSource() {
+  const wide = figureTrigger.dataset.wideSrc;
+  return new URL(wide && matchMedia("(orientation: landscape)").matches ? wide :
+    figureTrigger.querySelector("img").currentSrc || figureTrigger.href, document.baseURI).href;
+}
+async function prepareFigure(resetPosition = false) {
+  const load = ++figureLoad;
+  const centre = figureCentre();
+  const source = figureSource();
+  figureReady = false;
+  figureViewport.setAttribute("aria-busy", "true");
+  [zoomIn, zoomOut, zoomFit, zoomOverview].filter(Boolean).forEach((button) => { button.disabled = true; });
+  if (dialogImage.src !== source) {
+    dialogImage.style.visibility = "hidden";
+    dialogImage.src = source;
+  }
+  dialogImage.alt = figureTrigger.querySelector("img").alt;
+  document.getElementById("original-figure").href = source;
+  try {
+    await dialogImage.decode();
+  } catch (_) {
+    if (load !== figureLoad || !figureDialog.open) return;
+    zoomLevel.value = "—";
+    figureViewport.setAttribute("aria-busy", "false");
+    dialogImage.style.visibility = "";
+    return;
+  }
+  if (load !== figureLoad || !figureDialog.open) return;
+  figureReady = dialogImage.naturalWidth > 0 && dialogImage.naturalHeight > 0;
+  figureViewport.setAttribute("aria-busy", "false");
+  dialogImage.style.visibility = "";
+  setFigureScale(figureMode === "width" ? 1 : figureScale, resetPosition, centre);
+}
+zoomIn.addEventListener("click", () => {
+  figureMode = "zoom";
+  setFigureScale(figureScale < 1 ? 1 : figureScale + .5);
+});
+zoomOut.addEventListener("click", () => {
+  figureMode = "zoom";
+  setFigureScale(figureScale <= 1 ? minimumFigureScale() : Math.max(1, figureScale - .5));
+});
+zoomFit.addEventListener("click", () => {
+  figureMode = "width";
+  setFigureScale(1, true);
+});
+zoomOverview?.addEventListener("click", () => {
+  figureMode = "overview";
+  setFigureScale(minimumFigureScale(), true);
+});
 window.addEventListener("resize", () => {
-  if (figureDialog.open) setFigureScale(figureScale, true);
+  cancelAnimationFrame(figureResizeFrame);
+  figureResizeFrame = requestAnimationFrame(() => {
+    if (figureDialog.open) prepareFigure();
+  });
 });
 
 document.querySelectorAll("[data-figure]").forEach((link) => {
@@ -105,14 +217,13 @@ document.querySelectorAll("[data-figure]").forEach((link) => {
     figureTrigger = link;
     document.getElementById("figure-dialog-title").textContent = link.dataset.title;
     document.getElementById("dialog-caption").textContent = link.dataset.caption;
-    // Use the responsive image source in the figure dialog.
-    dialogImage.src = link.querySelector("img").currentSrc || link.href;
-    dialogImage.alt = link.querySelector("img").alt;
-    document.getElementById("original-figure").href = dialogImage.src;
+    figureMode = "width";
+    figureScale = 1;
+    figureSize = undefined;
     document.body.classList.add("modal-open");
     figureDialog.showModal();
-    setFigureScale(1, true);
     document.getElementById("close-figure").focus();
+    prepareFigure(true);
   });
 });
 document.getElementById("close-figure").addEventListener("click", () => figureDialog.close());
@@ -121,6 +232,9 @@ figureDialog.addEventListener("click", (event) => {
   if (event.target === figureDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) figureDialog.close();
 });
 figureDialog.addEventListener("close", () => {
+  figureLoad += 1;
+  figureReady = false;
+  cancelAnimationFrame(figureResizeFrame);
   document.body.classList.remove("modal-open");
   if (figureTrigger) figureTrigger.focus({ preventScroll: true });
 });
@@ -157,6 +271,9 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     if (copied) {
       announce(button.dataset.copy === "bibtex" ? "BibTeX copied." : "Command copied.");
     } else {
+      for (let ancestor = source.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor.tagName === "DETAILS") ancestor.open = true;
+      }
       const range = document.createRange();
       range.selectNodeContents(source);
       const selection = window.getSelection();
