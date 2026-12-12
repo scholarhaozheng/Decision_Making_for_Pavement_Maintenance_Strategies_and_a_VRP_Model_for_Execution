@@ -2,6 +2,8 @@
 
 | Asset | Contents |
 | --- | --- |
+| [`service-network.png`](service-network.png) | Adapted schematic of the paper's road-network example, with maintenance nodes A–C, directed transfer arcs and depot connections |
+| [`maintenance-workflow.svg`](maintenance-workflow.svg), [`maintenance-workflow-mobile.svg`](maintenance-workflow-mobile.svg) | Input, method and output of each preparation stage, with the public Python modules distinguished from the paper's routing model |
 | [`framework.svg`](framework.svg), [`framework-mobile.svg`](framework-mobile.svg) | Overview of task generation, network preparation and scheduling; the case-study progression is 16 projects → 89 grouped tasks → 97 executable entities |
 | [`task-network.png`](task-network.png) | Paper schematic of the transformed graph with maintenance-task entry, service and exit representations |
 | [`case-study-routes.png`](case-study-routes.png) | Paper route map for the daytime-control (`SIMILAR`) scenario, showing 35 nonempty routes and 97 service entities |

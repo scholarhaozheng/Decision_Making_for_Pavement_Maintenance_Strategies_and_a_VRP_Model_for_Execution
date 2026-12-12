@@ -67,7 +67,37 @@ window.matchMedia("(min-width: 851px)").addEventListener("change", () => closeMe
 
 const figureDialog = document.getElementById("figure-dialog");
 const dialogImage = document.getElementById("dialog-image");
+const figureViewport = document.querySelector(".dialog-image-wrap");
+const zoomIn = document.getElementById("zoom-in");
+const zoomOut = document.getElementById("zoom-out");
+const zoomFit = document.getElementById("zoom-fit");
+const zoomLevel = document.getElementById("zoom-level");
 let figureTrigger;
+let figureScale = 1;
+
+function setFigureScale(value, resetPosition = false) {
+  const previous = figureScale;
+  figureScale = Math.max(1, Math.min(4, value));
+  const width = figureViewport.clientWidth;
+  const centreX = figureViewport.scrollLeft + width / 2;
+  const centreY = figureViewport.scrollTop + figureViewport.clientHeight / 2;
+  dialogImage.style.setProperty("--figure-width", `${width * figureScale}px`);
+  zoomLevel.value = `${Math.round(figureScale * 100)}%`;
+  zoomOut.disabled = figureScale <= 1;
+  zoomIn.disabled = figureScale >= 4;
+  figureViewport.scrollTo({
+    left: resetPosition ? 0 : centreX * figureScale / previous - width / 2,
+    top: resetPosition ? 0 : centreY * figureScale / previous - figureViewport.clientHeight / 2,
+    behavior: "instant",
+  });
+}
+zoomIn.addEventListener("click", () => setFigureScale(figureScale + .5));
+zoomOut.addEventListener("click", () => setFigureScale(figureScale - .5));
+zoomFit.addEventListener("click", () => setFigureScale(1, true));
+window.addEventListener("resize", () => {
+  if (figureDialog.open) setFigureScale(figureScale, true);
+});
+
 document.querySelectorAll("[data-figure]").forEach((link) => {
   link.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof figureDialog.showModal !== "function") return;
@@ -77,11 +107,11 @@ document.querySelectorAll("[data-figure]").forEach((link) => {
     document.getElementById("dialog-caption").textContent = link.dataset.caption;
     // Use the responsive image source in the figure dialog.
     dialogImage.src = link.querySelector("img").currentSrc || link.href;
-    dialogImage.classList.toggle("long-figure", dialogImage.src.includes("framework-mobile.svg"));
     dialogImage.alt = link.querySelector("img").alt;
     document.getElementById("original-figure").href = dialogImage.src;
     document.body.classList.add("modal-open");
     figureDialog.showModal();
+    setFigureScale(1, true);
     document.getElementById("close-figure").focus();
   });
 });
