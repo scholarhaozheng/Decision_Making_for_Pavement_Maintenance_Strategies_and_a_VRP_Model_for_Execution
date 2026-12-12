@@ -51,8 +51,8 @@
     <g font-size="19" fill="#5b6d6c"><text x="24" y="1435">Routing solver not included</text><text x="24" y="1461">in the Python repository.</text></g>
   </g>
 <style>.workflow-hotspot rect{fill:transparent;stroke:transparent;stroke-width:2}.workflow-hotspot{cursor:pointer;outline:none}.workflow-hotspot:hover rect,.workflow-hotspot:focus-visible rect{fill:#4a927a;fill-opacity:.06;stroke:#39705e;stroke-dasharray:6 4}</style>
-<a class="workflow-hotspot" href="../index.html#stage-records" tabindex="0" aria-label="Explore Inspection records"><title>Explore Inspection records</title><rect x="12" y="68" width="396" height="266" rx="4"/></a>
-<a class="workflow-hotspot" href="../index.html#stage-tasks" tabindex="0" aria-label="Explore Maintenance tasks"><title>Explore Maintenance tasks</title><rect x="12" y="386" width="396" height="296" rx="4"/></a>
-<a class="workflow-hotspot" href="../index.html#stage-network" tabindex="0" aria-label="Explore Network preparation"><title>Explore Network preparation</title><rect x="12" y="733" width="396" height="296" rx="4"/></a>
-<a class="workflow-hotspot" href="../index.html#paper" tabindex="0" aria-label="Explore Route scheduling"><title>Explore Route scheduling</title><rect x="12" y="1141" width="396" height="327" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#stage-records" tabindex="0" aria-label="View inspection-record matching"><title>View inspection-record matching</title><rect x="12" y="68" width="396" height="266" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#stage-tasks" tabindex="0" aria-label="View maintenance-task generation"><title>View maintenance-task generation</title><rect x="12" y="386" width="396" height="296" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#stage-network" tabindex="0" aria-label="View network preparation"><title>View network preparation</title><rect x="12" y="733" width="396" height="296" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#paper" tabindex="0" aria-label="View the routing model"><title>View the routing model</title><rect x="12" y="1141" width="396" height="327" rx="4"/></a>
 </svg>

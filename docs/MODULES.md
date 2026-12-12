@@ -6,7 +6,7 @@ The Python modules prepare maintenance tasks and road-network data. The paper's 
 
 | Module | Main responsibility | Inputs | Outputs |
 | --- | --- | --- | --- |
-| [`workbook_adapters.py`](../workbook_adapters.py) | Read workbook layouts and resolve milepost coordinates by source | Traffic, road-information, distress-mapping and milepost tables | Normalized records, complete distress mappings and unambiguous road/project coordinates |
+| [`workbook_adapters.py`](../workbook_adapters.py) | Read workbook layouts and resolve milepost coordinates by source | Traffic, road-information, distress-mapping and milepost tables | Normalized records, distress-label mappings and coordinates matched to each road and project |
 | [`Match_Segments_And_Performance_Metrics.py`](../Match_Segments_And_Performance_Metrics.py) | Match a route interval to inspections and summarize the records | Inspection workbook, road ID and milepost interval | Matched records and indicator dictionary |
 | [`processing_mission_data.py`](../processing_mission_data.py) | Parse distress descriptions and group maintenance sections | Maintenance worksheet, milepost coordinates and inspection workbook | `road_MR_missions.pkl`, `new_road_MR_missions.pkl` |
 | [`decision_tree_MR.py`](../decision_tree_MR.py) | Evaluate treatment suitability and look up pretreatment | Condition indices, road class, traffic load, distress and severity | Candidate treatments, score triples, costs and pretreatment recommendations |

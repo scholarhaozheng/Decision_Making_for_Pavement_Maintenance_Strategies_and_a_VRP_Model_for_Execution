@@ -1,6 +1,6 @@
 <h1 align="center">Pavement maintenance scheduling</h1>
 
-<p align="center"><strong>From engineering records to executable maintenance tasks</strong></p>
+<p align="center"><strong>Python tools for maintenance-task preparation</strong></p>
 
 <p align="center">
   Hao Zheng · Jiantao Li · Yian Zhao · Xi Zhu · Runhua Guo<br>
@@ -30,13 +30,13 @@ python examples/recommend_maintenance.py
 
 The example holds condition indices, road class and traffic load fixed, then changes the distress description:
 
-| Distress input | First candidate | Configured cost |
+| Distress input | First candidate | Comparative cost |
 | --- | --- | ---: |
 | Mottled surface | Fog Sealing | 9.8 |
 | Skid resistance loss | Micro-Surfacing | 22.5 |
 | Skid resistance loss + pavement seepage | Fog Sealing | 9.8 |
 
-The full output lists all candidates tied on the highest suitability score, ordered by their configured costs. The example uses synthetic inputs; the cost values come from the rule module's lookup.
+The script lists all highest-scoring candidates, ordered by comparative cost. These lookup values break ties between treatments; they are not project cost estimates.
 
 ## Research framework
 
@@ -110,13 +110,13 @@ The supplied files illustrate table layouts and field names. The [input guide](d
 
 The paper follows the transformation from **16 planned maintenance projects** to **89 grouped tasks**, then to **97 executable service entities** after lane- or carriageway-specific copies are separated.
 
-| Research question | Operational quantities examined |
+| Analysis | Reported measures |
 | --- | --- |
-| How do work-hour policies change the schedule? | Route count, service timing and nighttime-task share |
-| How do longer service durations affect operations? | Route workload and routes exceeding the workload benchmark |
-| What changes when important roads receive earlier service? | Priority completion, additional routes and exposure trade-offs |
-| How do treatment-linked resource caps affect feasibility? | Route-slot demand by resource class |
-| How much travel does the schedule require? | Travel distance, fuel use and travel-related CO₂ |
+| Work-hour policy | Route count, service timing and nighttime-task share |
+| Service-duration sensitivity | Route count, workload and routes exceeding the workload benchmark |
+| Roadway-priority sensitivity | Priority completion, additional routes and exposure trade-offs |
+| Assumed resource caps | Route-slot demand by resource class |
+| Travel-related assessment | Travel distance, fuel use and travel-related CO₂ |
 
 <p align="center">
   <a href="docs/assets/case-study-routes.png">

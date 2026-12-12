@@ -1,6 +1,6 @@
 # Website
 
-The project website is a static site served from `docs/`. Its styles and scripts are embedded in `index.html` so the first render does not wait for separate CSS and JavaScript downloads. The committed page is ready to serve; GitHub Pages needs no build service or package installation.
+The site is served directly from `docs/`. `index.html` embeds the stylesheet and script; GitHub Pages requires no server-side build or package installation.
 
 ## Editing styles and scripts
 

@@ -202,6 +202,7 @@ figcaption { color:var(--muted); font-size:14px; line-height:1.65; }
 .model-section { background:#102c33; color:#c3d5cb; }
 .model-section .eyebrow { color:#9cbeaa; }
 .model-section h2,.model-section h3 { color:#eff3e8; }
+.model-section h2 em { color:var(--lime); }
 .model-section .section-heading>p { color:#acc6b9; }
 .model-section .technical-label { color:#8eaf9d; }
 .model-layout { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:55px; align-items:start; }
@@ -450,7 +451,7 @@ body.modal-open { overflow: hidden; }
   .wrap { width:100%; }.section { padding-block:28px; }
   .hero-grid,.workflow-workbench,.model-layout,.case-layout,.case-context,.run-layout,.example-explorer { grid-template-columns:1fr; }
   .hero-grid { padding:28px 0; }.hero::before,.solver-step::after { display:none; } h1 { font-size:42px; }
-  .hero h1 em,.hero .eyebrow,.hero-lede,.authors,.publication-line,.software-note,.hero-authors-rail>a,.model-section h2,.model-section h3,.model-section p,.model-section .technical-label,.model-formulation dt,.model-formulation dd,.solver-step summary span,.solver-step summary strong,.model-reference a { color:#284c43; }
+  .hero h1 em,.hero .eyebrow,.hero-lede,.authors,.publication-line,.software-note,.hero-authors-rail>a,.model-section h2,.model-section h2 em,.model-section h3,.model-section p,.model-section .technical-label,.model-formulation dt,.model-formulation dd,.solver-step summary span,.solver-step summary strong,.model-reference a { color:#284c43; }
   [data-panel][hidden],details>*,details::details-content { display:block!important; content-visibility:visible!important; }
   .stage-panel,.example-output [data-panel] { border-top:1px solid #aaa; margin-bottom:20px; }.example-output { padding:20px; }
   .hero-network { max-width:650px; background:#102c33; padding:20px; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
