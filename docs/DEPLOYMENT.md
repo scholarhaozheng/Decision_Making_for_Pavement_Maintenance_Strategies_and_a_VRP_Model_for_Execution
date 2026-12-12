@@ -1,6 +1,17 @@
 # Website
 
-The project website is a static site served from `docs/`. HTML, CSS, JavaScript and figures are stored locally; no build step is required.
+The project website is a static site served from `docs/`. Its styles and scripts are embedded in `index.html` so the first render does not wait for separate CSS and JavaScript downloads. The committed page is ready to serve; GitHub Pages needs no build service or package installation.
+
+## Editing styles and scripts
+
+Edit `docs/styles.css` and `docs/app.js`, then synchronise their embedded copies using Python 3.10 or later:
+
+```sh
+python docs/build.py
+python docs/build.py --check
+```
+
+The second command checks for stale embedded assets without changing any files. Edit page content directly in `docs/index.html`; the synchronisation command only replaces the `page-styles` and `page-script` blocks. Include the updated `index.html` when publishing changes to either source file.
 
 ## Local preview
 
