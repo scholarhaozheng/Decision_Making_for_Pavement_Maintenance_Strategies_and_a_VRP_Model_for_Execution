@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="network-diagram" viewBox="0 0 640 450" width="640" height="450" role="group" aria-label="Directed maintenance network with three service tasks and a depot">
+  <title>Maintenance tasks on a directed road network</title>
+  <desc>Task A follows v2 to A to v4. Task B follows the opposite direction, v4 to B to v2. Task C follows v5 to C to v6. A separate ordinary road link runs from v6 to v5 without passing through C. Transfer connections link v2 with v5 and v4 with v6 in both directions. The depot o connects with all four endpoints in both directions. Select a maintenance node for the service model, or an endpoint for network preparation.</desc>
+  <defs>
+    <marker id="maintenance-service-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#bed995"/>
+    </marker>
+    <marker id="maintenance-transfer-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#87c4c1"/>
+    </marker>
+    <marker id="maintenance-depot-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#d5b082"/>
+    </marker>
+    <marker id="maintenance-road-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#a9b5b3"/>
+    </marker>
+  </defs>
+  <style>
+    svg.network-diagram:root { background: #0e252d; }
+    .network-diagram { overflow: visible; }
+    .network-diagram path { vector-effect: non-scaling-stroke; }
+    .network-diagram a { cursor: pointer; outline: none; }
+    .network-diagram .network-hit { fill: transparent; pointer-events: all; }
+    .network-diagram .network-road-context { fill: none; stroke: #91a5a2; stroke-width: 1; opacity: .2; }
+    .network-diagram .network-junction { fill: #91a5a2; opacity: .35; }
+    .network-diagram .ordinary-road { fill: none; stroke: #a9b5b3; stroke-width: 1.65; opacity: .75; }
+    .network-diagram .depot-track { fill: none; stroke: #d5b082; stroke-width: 1.3; opacity: .66; }
+    .network-diagram .transfer-track { fill: none; stroke: #87c4c1; stroke-width: 1.65; opacity: .86; }
+    .network-diagram .service-track { fill: none; stroke: #bed995; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .network-diagram .task-halo { fill: #bed995; opacity: .065; }
+    .network-diagram .task-node { fill: #bed995; stroke: #e6f4ce; stroke-width: 1; }
+    .network-diagram .task-label { fill: #183330; font: 600 18px Georgia, 'Times New Roman', serif; text-anchor: middle; }
+    .network-diagram .endpoint-halo { fill: #c9e8e3; opacity: 0; }
+    .network-diagram .endpoint-node { fill: #15312f; stroke: #c4dfda; stroke-width: 1.7; }
+    .network-diagram .depot-node { fill: #15312f; stroke: #dfbd91; stroke-width: 1.8; }
+    .network-diagram .node-label { fill: #dce8e1; font: italic 22px Georgia, 'Times New Roman', serif; }
+    .network-diagram .node-subscript { font-size: 13px; font-style: normal; }
+    .network-diagram a:hover .service-track,
+    .network-diagram a:focus-visible .service-track { stroke: #deedb9; stroke-width: 3.8; }
+    .network-diagram a:hover .task-halo,
+    .network-diagram a:focus-visible .task-halo { opacity: .2; }
+    .network-diagram a:hover .task-node,
+    .network-diagram a:focus-visible .task-node { fill: #deedb9; stroke: #f2f7e9; stroke-width: 2; }
+    .network-diagram a:hover .endpoint-halo,
+    .network-diagram a:focus-visible .endpoint-halo { opacity: .12; }
+    .network-diagram a:hover .endpoint-node,
+    .network-diagram a:focus-visible .endpoint-node,
+    .network-diagram a:hover .depot-node,
+    .network-diagram a:focus-visible .depot-node { stroke: #f2f7e9; stroke-width: 2.7; }
+    .network-diagram a:focus-visible .network-focus { fill: none; stroke: #f2f7e9; stroke-width: 1.2; stroke-dasharray: 2 4; opacity: .8; }
+    .network-diagram .network-focus { fill: none; stroke: none; }
+  </style>
+
+  <g class="network-roads">
+    <path class="network-road-context" d="M55 210 142 94 150 282 460 94 430 283 150 282 276 397 55 210 150 282"/>
+    <circle class="network-junction" cx="55" cy="210" r="3"/>
+    <circle class="network-junction" cx="150" cy="282" r="3"/>
+    <path class="ordinary-road" data-edge="v6-v5" d="M568 190 Q540 214 506 238 Q469 263 438 279" marker-mid="url(#maintenance-road-arrow)">
+      <title>Ordinary reverse road link: v6 to v5, without service at C</title>
+    </path>
+  </g>
+
+  <g class="network-depot" aria-label="Connections to and from depot o">
+    <path class="depot-track" data-edge="o-v2" d="M269 388 Q215 291 186 223 Q161 157 145 103" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v2-o" d="M135 100 Q150 164 177 229 Q204 304 261 391" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="o-v4" d="M277 387 Q301 300 347 244 Q404 179 452 102" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v4-o" d="M460 104 Q419 191 356 251 Q314 312 286 390" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="o-v5" d="M282 388 Q309 359 345 332 Q389 302 421 287" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v5-o" d="M429 291 Q400 321 362 348 Q320 378 287 398" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="o-v6" d="M286 398 Q373 393 451 342 Q549 275 570 193" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v6-o" d="M582 190 Q579 291 464 356 Q380 407 285 405" marker-mid="url(#maintenance-depot-arrow)"/>
+  </g>
+
+  <g class="network-transfer" aria-label="Directed transfer connections between task endpoints">
+    <path class="transfer-track" data-edge="v2-v5" d="M151 97 Q213 125 292 182 Q356 223 423 278" marker-mid="url(#maintenance-transfer-arrow)"/>
+    <path class="transfer-track" data-edge="v5-v2" d="M423 285 Q355 247 282 199 Q216 151 146 104" marker-mid="url(#maintenance-transfer-arrow)"/>
+    <path class="transfer-track" data-edge="v4-v6" d="M469 96 Q495 112 522 134 Q549 155 569 177" marker-mid="url(#maintenance-transfer-arrow)"/>
+    <path class="transfer-track" data-edge="v6-v4" d="M568 185 Q542 170 517 150 Q488 126 461 104" marker-mid="url(#maintenance-transfer-arrow)"/>
+  </g>
+
+  <g class="network-service" aria-label="Three directed maintenance tasks">
+    <g data-task="A">
+      <a href="../index.html?task=A#service-model" data-service-task="A" tabindex="0" aria-label="Task A: v2 through A to v4. Read the service model.">
+        <title>Task A · v2 → A → v4</title>
+        <path class="service-track" data-edge="v2-A" d="M151 91 Q194 69 222 64 Q262 56 289 59" marker-mid="url(#maintenance-service-arrow)"/>
+        <path class="service-track" data-edge="A-v4" d="M315 59 Q347 59 382 70 Q422 80 451 91" marker-mid="url(#maintenance-service-arrow)"/>
+        <circle class="task-halo" cx="302" cy="59" r="24"/>
+        <circle class="task-node" cx="302" cy="59" r="13"/>
+        <text class="task-label" x="302" y="65">A</text>
+        <circle class="network-hit" cx="302" cy="59" r="30"/>
+        <circle class="network-focus" cx="302" cy="59" r="27"/>
+      </a>
+    </g>
+    <g data-task="B">
+      <a href="../index.html?task=B#service-model" data-service-task="B" tabindex="0" aria-label="Task B: v4 through B to v2. Read the service model.">
+        <title>Task B · v4 → B → v2</title>
+        <path class="service-track" data-edge="v4-B" d="M452 100 Q421 125 382 137 Q343 147 315 140" marker-mid="url(#maintenance-service-arrow)"/>
+        <path class="service-track" data-edge="B-v2" d="M289 140 Q252 138 218 127 Q180 115 151 101" marker-mid="url(#maintenance-service-arrow)"/>
+        <circle class="task-halo" cx="302" cy="139" r="24"/>
+        <circle class="task-node" cx="302" cy="139" r="13"/>
+        <text class="task-label" x="302" y="145">B</text>
+        <circle class="network-hit" cx="302" cy="139" r="30"/>
+        <circle class="network-focus" cx="302" cy="139" r="27"/>
+      </a>
+    </g>
+    <g data-task="C">
+      <a href="../index.html?task=C#service-model" data-service-task="C" tabindex="0" aria-label="Task C: v5 through C to v6. Read the service model.">
+        <title>Task C · v5 → C → v6</title>
+        <path class="service-track" data-edge="v5-C" d="M436 276 Q450 249 460 236 Q471 220 479 214" marker-mid="url(#maintenance-service-arrow)"/>
+        <path class="service-track" data-edge="C-v6" d="M501 203 Q524 193 535 189 Q553 183 566 184" marker-mid="url(#maintenance-service-arrow)"/>
+        <circle class="task-halo" cx="488" cy="206" r="24"/>
+        <circle class="task-node" cx="488" cy="206" r="13"/>
+        <text class="task-label" x="488" y="212">C</text>
+        <circle class="network-hit" cx="488" cy="206" r="30"/>
+        <circle class="network-focus" cx="488" cy="206" r="27"/>
+      </a>
+    </g>
+  </g>
+
+  <g class="network-endpoints">
+    <a href="../index.html#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v2: entry of A and exit of B. Read network preparation.">
+      <title>v2 · entry of A, exit of B</title>
+      <circle class="endpoint-halo" cx="142" cy="94" r="22"/>
+      <circle class="endpoint-node" cx="142" cy="94" r="6.5"/>
+      <text class="node-label" x="127" y="72">v<tspan class="node-subscript" baseline-shift="sub">2</tspan></text>
+      <circle class="network-hit" cx="142" cy="94" r="30"/>
+      <circle class="network-focus" cx="142" cy="94" r="26"/>
+    </a>
+    <a href="../index.html#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v4: entry of B and exit of A. Read network preparation.">
+      <title>v4 · entry of B, exit of A</title>
+      <circle class="endpoint-halo" cx="460" cy="94" r="22"/>
+      <circle class="endpoint-node" cx="460" cy="94" r="6.5"/>
+      <text class="node-label" x="448" y="72">v<tspan class="node-subscript" baseline-shift="sub">4</tspan></text>
+      <circle class="network-hit" cx="460" cy="94" r="30"/>
+      <circle class="network-focus" cx="460" cy="94" r="26"/>
+    </a>
+    <a href="../index.html#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v5: entry of C. Read network preparation.">
+      <title>v5 · entry of C</title>
+      <circle class="endpoint-halo" cx="430" cy="283" r="22"/>
+      <circle class="endpoint-node" cx="430" cy="283" r="6.5"/>
+      <text class="node-label" x="425" y="314">v<tspan class="node-subscript" baseline-shift="sub">5</tspan></text>
+      <circle class="network-hit" cx="430" cy="283" r="30"/>
+      <circle class="network-focus" cx="430" cy="283" r="26"/>
+    </a>
+    <a href="../index.html#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v6: exit of C. Read network preparation.">
+      <title>v6 · exit of C</title>
+      <circle class="endpoint-halo" cx="574" cy="184" r="22"/>
+      <circle class="endpoint-node" cx="574" cy="184" r="6.5"/>
+      <text class="node-label" x="590" y="183">v<tspan class="node-subscript" baseline-shift="sub">6</tspan></text>
+      <circle class="network-hit" cx="574" cy="184" r="30"/>
+      <circle class="network-focus" cx="574" cy="184" r="26"/>
+    </a>
+    <a href="../index.html#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Depot o: departure and return location. Read network preparation.">
+      <title>o · departure and return depot</title>
+      <circle class="endpoint-halo" cx="276" cy="397" r="22"/>
+      <circle class="depot-node" cx="276" cy="397" r="8"/>
+      <circle cx="276" cy="397" r="2.3" fill="#dfbd91"/>
+      <text class="node-label" x="269" y="430">o</text>
+      <circle class="network-hit" cx="276" cy="397" r="30"/>
+      <circle class="network-focus" cx="276" cy="397" r="26"/>
+    </a>
+  </g>
+</svg>

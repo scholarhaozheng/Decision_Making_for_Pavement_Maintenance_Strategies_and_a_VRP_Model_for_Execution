@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <title>Pavement maintenance scheduling · Hao Zheng et al.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3cb42db3a8cb">
+  <script src="app.js?v=0c7a670d8a45" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -32,61 +32,215 @@
       <div class="publication-line"><span>International Journal of Pavement Engineering</span><span class="year">2026 · 27(1)</span></div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">From treatment decisions to execution</p>
-          <h1 id="hero-title">Pavement<br>maintenance<br><em>scheduling</em></h1>
-          <p class="hero-lede">Scheduling maintenance requires a treatment plan and feasible travel between work sites. This study connects rule-based task preparation with vehicle routing under directed road access and service-start windows.</p>
-          <div class="actions"><a class="button button-lime" href="https://doi.org/10.1080/10298436.2026.2708283">Read the paper</a><a class="button button-outline" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution">Explore on GitHub</a></div>
-          <p class="software-note">The public Python code prepares tasks and network data. The paper describes the routing model and branch-and-price method; their executable solver is not included.</p>
-          <p class="authors">Hao Zheng <span>·</span> Jiantao Li <span>·</span> Yian Zhao <span>·</span> Xi Zhu <span>·</span> Runhua Guo</p>
+          <p class="eyebrow">Pavement maintenance · execution planning</p>
+          <h1 id="hero-title">Prepare the tasks.<br><em>Schedule the routes.</em></h1>
+          <p class="hero-lede">Inspection records become maintenance tasks. Directed road access and service-start windows determine how those tasks can be sequenced into routes.</p>
+          <div class="actions"><a class="button button-lime" href="#workflow">Explore the framework</a><a class="button button-outline" href="https://doi.org/10.1080/10298436.2026.2708283">Read the paper</a></div>
+          <p class="software-note">The public Python modules prepare tasks and network data. The paper’s executable routing solver is not included.</p>
         </div>
-        <figure class="hero-figure">
-          <div class="figure-top"><span>Maintenance service on a road network</span></div>
-          <a class="figure-link" href="assets/service-network.png" data-figure data-title="Maintenance service on a road network" data-caption="Entry–maintenance–exit representation adapted from Zheng et al. (2026). A, B and C are maintenance nodes; o is the depot. Task directions are v₂–A–v₄, v₄–B–v₂ and v₅–C–v₆.">
-            <img src="assets/service-network.png" width="1536" height="1024" alt="Road-network schematic with three maintenance nodes: A runs from v2 to v4, B follows the opposite direction from v4 through B to v2, and C runs from v5 to v6. Directed transfer links connect endpoints with one another and with depot o.">
-            <span class="image-action">Enlarge diagram</span>
-          </a>
-          <figcaption>
-            <div class="figure-legend"><span><i class="legend-endpoint" aria-hidden="true"></i>Road-network endpoints</span><span><i class="legend-node" aria-hidden="true"></i>Maintenance nodes A–C</span><span><i class="legend-transfer" aria-hidden="true"></i>Transfer arcs</span><span><i class="legend-depot" aria-hidden="true"></i>Depot connections</span></div>
-            <p>Each task joins an entry and an exit through a maintenance node. Service duration and allowable start times belong to that node.</p>
-            <p class="figure-credit">Adapted from Zheng et al. (2026). <a href="assets/task-network.png">Original paper figure</a></p>
-          </figcaption>
+        <figure class="hero-network" data-layer="all">
+          <div class="figure-top"><span>Maintenance on a directed road network</span><span>Interactive schematic</span></div>
+          <div id="network-mount"><svg xmlns="http://www.w3.org/2000/svg" class="network-diagram" viewBox="0 0 640 450" width="640" height="450" role="group" aria-label="Directed maintenance network with three service tasks and a depot">
+  <title>Maintenance tasks on a directed road network</title>
+  <desc>Task A follows v2 to A to v4. Task B follows the opposite direction, v4 to B to v2. Task C follows v5 to C to v6. A separate ordinary road link runs from v6 to v5 without passing through C. Transfer connections link v2 with v5 and v4 with v6 in both directions. The depot o connects with all four endpoints in both directions. Select a maintenance node for the service model, or an endpoint for network preparation.</desc>
+  <defs>
+    <marker id="maintenance-service-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#bed995"/>
+    </marker>
+    <marker id="maintenance-transfer-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#87c4c1"/>
+    </marker>
+    <marker id="maintenance-depot-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#d5b082"/>
+    </marker>
+    <marker id="maintenance-road-arrow" viewBox="0 0 8 8" refX="5.8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M.5.6 7 4 .5 7.4Z" fill="#a9b5b3"/>
+    </marker>
+  </defs>
+  <style>
+    svg.network-diagram:root { background: #0e252d; }
+    .network-diagram { overflow: visible; }
+    .network-diagram path { vector-effect: non-scaling-stroke; }
+    .network-diagram a { cursor: pointer; outline: none; }
+    .network-diagram .network-hit { fill: transparent; pointer-events: all; }
+    .network-diagram .network-road-context { fill: none; stroke: #91a5a2; stroke-width: 1; opacity: .2; }
+    .network-diagram .network-junction { fill: #91a5a2; opacity: .35; }
+    .network-diagram .ordinary-road { fill: none; stroke: #a9b5b3; stroke-width: 1.65; opacity: .75; }
+    .network-diagram .depot-track { fill: none; stroke: #d5b082; stroke-width: 1.3; opacity: .66; }
+    .network-diagram .transfer-track { fill: none; stroke: #87c4c1; stroke-width: 1.65; opacity: .86; }
+    .network-diagram .service-track { fill: none; stroke: #bed995; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .network-diagram .task-halo { fill: #bed995; opacity: .065; }
+    .network-diagram .task-node { fill: #bed995; stroke: #e6f4ce; stroke-width: 1; }
+    .network-diagram .task-label { fill: #183330; font: 600 18px Georgia, 'Times New Roman', serif; text-anchor: middle; }
+    .network-diagram .endpoint-halo { fill: #c9e8e3; opacity: 0; }
+    .network-diagram .endpoint-node { fill: #15312f; stroke: #c4dfda; stroke-width: 1.7; }
+    .network-diagram .depot-node { fill: #15312f; stroke: #dfbd91; stroke-width: 1.8; }
+    .network-diagram .node-label { fill: #dce8e1; font: italic 22px Georgia, 'Times New Roman', serif; }
+    .network-diagram .node-subscript { font-size: 13px; font-style: normal; }
+    .network-diagram a:hover .service-track,
+    .network-diagram a:focus-visible .service-track { stroke: #deedb9; stroke-width: 3.8; }
+    .network-diagram a:hover .task-halo,
+    .network-diagram a:focus-visible .task-halo { opacity: .2; }
+    .network-diagram a:hover .task-node,
+    .network-diagram a:focus-visible .task-node { fill: #deedb9; stroke: #f2f7e9; stroke-width: 2; }
+    .network-diagram a:hover .endpoint-halo,
+    .network-diagram a:focus-visible .endpoint-halo { opacity: .12; }
+    .network-diagram a:hover .endpoint-node,
+    .network-diagram a:focus-visible .endpoint-node,
+    .network-diagram a:hover .depot-node,
+    .network-diagram a:focus-visible .depot-node { stroke: #f2f7e9; stroke-width: 2.7; }
+    .network-diagram a:focus-visible .network-focus { fill: none; stroke: #f2f7e9; stroke-width: 1.2; stroke-dasharray: 2 4; opacity: .8; }
+    .network-diagram .network-focus { fill: none; stroke: none; }
+  </style>
+
+  <g class="network-roads">
+    <path class="network-road-context" d="M55 210 142 94 150 282 460 94 430 283 150 282 276 397 55 210 150 282"/>
+    <circle class="network-junction" cx="55" cy="210" r="3"/>
+    <circle class="network-junction" cx="150" cy="282" r="3"/>
+    <path class="ordinary-road" data-edge="v6-v5" d="M568 190 Q540 214 506 238 Q469 263 438 279" marker-mid="url(#maintenance-road-arrow)">
+      <title>Ordinary reverse road link: v6 to v5, without service at C</title>
+    </path>
+  </g>
+
+  <g class="network-depot" aria-label="Connections to and from depot o">
+    <path class="depot-track" data-edge="o-v2" d="M269 388 Q215 291 186 223 Q161 157 145 103" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v2-o" d="M135 100 Q150 164 177 229 Q204 304 261 391" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="o-v4" d="M277 387 Q301 300 347 244 Q404 179 452 102" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v4-o" d="M460 104 Q419 191 356 251 Q314 312 286 390" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="o-v5" d="M282 388 Q309 359 345 332 Q389 302 421 287" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v5-o" d="M429 291 Q400 321 362 348 Q320 378 287 398" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="o-v6" d="M286 398 Q373 393 451 342 Q549 275 570 193" marker-mid="url(#maintenance-depot-arrow)"/>
+    <path class="depot-track" data-edge="v6-o" d="M582 190 Q579 291 464 356 Q380 407 285 405" marker-mid="url(#maintenance-depot-arrow)"/>
+  </g>
+
+  <g class="network-transfer" aria-label="Directed transfer connections between task endpoints">
+    <path class="transfer-track" data-edge="v2-v5" d="M151 97 Q213 125 292 182 Q356 223 423 278" marker-mid="url(#maintenance-transfer-arrow)"/>
+    <path class="transfer-track" data-edge="v5-v2" d="M423 285 Q355 247 282 199 Q216 151 146 104" marker-mid="url(#maintenance-transfer-arrow)"/>
+    <path class="transfer-track" data-edge="v4-v6" d="M469 96 Q495 112 522 134 Q549 155 569 177" marker-mid="url(#maintenance-transfer-arrow)"/>
+    <path class="transfer-track" data-edge="v6-v4" d="M568 185 Q542 170 517 150 Q488 126 461 104" marker-mid="url(#maintenance-transfer-arrow)"/>
+  </g>
+
+  <g class="network-service" aria-label="Three directed maintenance tasks">
+    <g data-task="A">
+      <a href="#service-model" data-service-task="A" tabindex="0" aria-label="Task A: v2 through A to v4. Read the service model.">
+        <title>Task A · v2 → A → v4</title>
+        <path class="service-track" data-edge="v2-A" d="M151 91 Q194 69 222 64 Q262 56 289 59" marker-mid="url(#maintenance-service-arrow)"/>
+        <path class="service-track" data-edge="A-v4" d="M315 59 Q347 59 382 70 Q422 80 451 91" marker-mid="url(#maintenance-service-arrow)"/>
+        <circle class="task-halo" cx="302" cy="59" r="24"/>
+        <circle class="task-node" cx="302" cy="59" r="13"/>
+        <text class="task-label" x="302" y="65">A</text>
+        <circle class="network-hit" cx="302" cy="59" r="30"/>
+        <circle class="network-focus" cx="302" cy="59" r="27"/>
+      </a>
+    </g>
+    <g data-task="B">
+      <a href="#service-model" data-service-task="B" tabindex="0" aria-label="Task B: v4 through B to v2. Read the service model.">
+        <title>Task B · v4 → B → v2</title>
+        <path class="service-track" data-edge="v4-B" d="M452 100 Q421 125 382 137 Q343 147 315 140" marker-mid="url(#maintenance-service-arrow)"/>
+        <path class="service-track" data-edge="B-v2" d="M289 140 Q252 138 218 127 Q180 115 151 101" marker-mid="url(#maintenance-service-arrow)"/>
+        <circle class="task-halo" cx="302" cy="139" r="24"/>
+        <circle class="task-node" cx="302" cy="139" r="13"/>
+        <text class="task-label" x="302" y="145">B</text>
+        <circle class="network-hit" cx="302" cy="139" r="30"/>
+        <circle class="network-focus" cx="302" cy="139" r="27"/>
+      </a>
+    </g>
+    <g data-task="C">
+      <a href="#service-model" data-service-task="C" tabindex="0" aria-label="Task C: v5 through C to v6. Read the service model.">
+        <title>Task C · v5 → C → v6</title>
+        <path class="service-track" data-edge="v5-C" d="M436 276 Q450 249 460 236 Q471 220 479 214" marker-mid="url(#maintenance-service-arrow)"/>
+        <path class="service-track" data-edge="C-v6" d="M501 203 Q524 193 535 189 Q553 183 566 184" marker-mid="url(#maintenance-service-arrow)"/>
+        <circle class="task-halo" cx="488" cy="206" r="24"/>
+        <circle class="task-node" cx="488" cy="206" r="13"/>
+        <text class="task-label" x="488" y="212">C</text>
+        <circle class="network-hit" cx="488" cy="206" r="30"/>
+        <circle class="network-focus" cx="488" cy="206" r="27"/>
+      </a>
+    </g>
+  </g>
+
+  <g class="network-endpoints">
+    <a href="#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v2: entry of A and exit of B. Read network preparation.">
+      <title>v2 · entry of A, exit of B</title>
+      <circle class="endpoint-halo" cx="142" cy="94" r="22"/>
+      <circle class="endpoint-node" cx="142" cy="94" r="6.5"/>
+      <text class="node-label" x="127" y="72">v<tspan class="node-subscript" baseline-shift="sub">2</tspan></text>
+      <circle class="network-hit" cx="142" cy="94" r="30"/>
+      <circle class="network-focus" cx="142" cy="94" r="26"/>
+    </a>
+    <a href="#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v4: entry of B and exit of A. Read network preparation.">
+      <title>v4 · entry of B, exit of A</title>
+      <circle class="endpoint-halo" cx="460" cy="94" r="22"/>
+      <circle class="endpoint-node" cx="460" cy="94" r="6.5"/>
+      <text class="node-label" x="448" y="72">v<tspan class="node-subscript" baseline-shift="sub">4</tspan></text>
+      <circle class="network-hit" cx="460" cy="94" r="30"/>
+      <circle class="network-focus" cx="460" cy="94" r="26"/>
+    </a>
+    <a href="#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v5: entry of C. Read network preparation.">
+      <title>v5 · entry of C</title>
+      <circle class="endpoint-halo" cx="430" cy="283" r="22"/>
+      <circle class="endpoint-node" cx="430" cy="283" r="6.5"/>
+      <text class="node-label" x="425" y="314">v<tspan class="node-subscript" baseline-shift="sub">5</tspan></text>
+      <circle class="network-hit" cx="430" cy="283" r="30"/>
+      <circle class="network-focus" cx="430" cy="283" r="26"/>
+    </a>
+    <a href="#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Endpoint v6: exit of C. Read network preparation.">
+      <title>v6 · exit of C</title>
+      <circle class="endpoint-halo" cx="574" cy="184" r="22"/>
+      <circle class="endpoint-node" cx="574" cy="184" r="6.5"/>
+      <text class="node-label" x="590" y="183">v<tspan class="node-subscript" baseline-shift="sub">6</tspan></text>
+      <circle class="network-hit" cx="574" cy="184" r="30"/>
+      <circle class="network-focus" cx="574" cy="184" r="26"/>
+    </a>
+    <a href="#stage-network" data-workflow-target="stage-network" tabindex="0" aria-label="Depot o: departure and return location. Read network preparation.">
+      <title>o · departure and return depot</title>
+      <circle class="endpoint-halo" cx="276" cy="397" r="22"/>
+      <circle class="depot-node" cx="276" cy="397" r="8"/>
+      <circle cx="276" cy="397" r="2.3" fill="#dfbd91"/>
+      <text class="node-label" x="269" y="430">o</text>
+      <circle class="network-hit" cx="276" cy="397" r="30"/>
+      <circle class="network-focus" cx="276" cy="397" r="26"/>
+    </a>
+  </g>
+</svg></div>
+          <div class="network-layers js-only" role="group" aria-label="Road-network layers"><button type="button" data-network-layer="all" aria-pressed="true">Full network</button><button type="button" data-network-layer="service" aria-pressed="false">Maintenance</button><button type="button" data-network-layer="transfer" aria-pressed="false">Transfers</button><button type="button" data-network-layer="depot" aria-pressed="false">Depot access</button></div>
+          <figcaption class="network-caption"><p>Select <strong>A</strong>, <strong>B</strong> or <strong>C</strong> to inspect its entry–service–exit representation. Select an endpoint to explore network preparation.</p><div class="network-key"><span><i class="key-service" aria-hidden="true"></i>Maintenance task</span><span><i class="key-transfer" aria-hidden="true"></i>Transfer arc</span><span><i class="key-depot" aria-hidden="true"></i>Depot connection</span></div><a href="assets/task-network.png">Original paper figure</a></figcaption>
         </figure>
       </div>
-      <div class="hero-foot"><span>Engineering records · Task preparation · Operational routing</span><a href="#workflow">Research workflow</a></div>
+      <div class="hero-authors-rail"><div><span class="rail-label">Authors</span><p class="authors">Hao Zheng <span>·</span> Jiantao Li <span>·</span> Yian Zhao <span>·</span> Xi Zhu <span>·</span> Runhua Guo</p></div><a href="#citation">Publication and citation</a></div>
     </div>
   </section>
 
 
   <section class="section wrap" id="workflow" aria-labelledby="workflow-title">
-    <div class="section-heading"><div><p class="eyebrow">Research workflow</p><h2 id="workflow-title">From records to routing inputs</h2></div><p>Inspection records, treatment rules and road geometry define the location, procedure and duration of each maintenance task. These attributes provide the inputs for route scheduling.</p></div>
-    <figure class="framework-figure">
-      <a class="figure-link" href="assets/maintenance-workflow.svg" data-wide-src="assets/maintenance-workflow.svg" data-figure data-title="From engineering data to operational routes" data-caption="Engineering records, treatment selection and road-network preparation feed into the scheduling model described in the paper.">
-        <picture><source media="(max-width: 850px)" srcset="assets/maintenance-workflow-mobile.svg" width="420" height="1480"><img src="assets/maintenance-workflow.svg" width="1280" height="640" alt="Engineering records are matched and grouped into maintenance tasks. Task endpoints and road geometry produce directed travel inputs. The paper schedules routes using service durations and service-start windows; the first three stages are public Python modules." loading="lazy"></picture>
-        <span class="image-action">View full framework</span>
-      </a>
-      <figcaption>The Python modules cover records, task generation and network preparation. The paper develops the subsequent scheduling model.</figcaption>
-    </figure>
-    <details class="module-details"><summary>Module details</summary>
+    <div class="section-heading"><div><p class="eyebrow">Research workflow</p><h2 id="workflow-title">From records<br><em>to routing inputs.</em></h2></div><p>Select a stage to inspect its inputs, operations and source code. The first three stages prepare the routing data; the final stage opens the paper’s scheduling model.</p></div>
+    <div class="workflow-workbench">
+<nav class="workflow-map" aria-label="Explore the research workflow"><div class="public-path"><p class="flow-group-label">Public Python modules</p>
+<a class="workflow-node " href="#stage-records" data-workflow-target="stage-records"><span class="node-glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12" y="7" width="40" height="50" rx="3"/><path d="M22 18h20M22 28h20M22 38h20M22 48h12"/><path class="glyph-accent" d="M8 32h48v13H8z"/></svg></span><span class="node-copy"><strong>Inspection records</strong><span>Match inspections to road intervals</span><span class="node-output">Output <b>Normalised section records</b></span></span></a>
+<a class="workflow-node " href="#stage-tasks" data-workflow-target="stage-tasks"><span class="node-glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="m32 5 15 15-15 15-15-15zM32 35v8M12 43h40M12 43v11M52 43v11"/><circle class="glyph-accent" cx="12" cy="56" r="5"/><circle class="glyph-accent" cx="52" cy="56" r="5"/></svg></span><span class="node-copy"><strong>Maintenance tasks</strong><span>Select treatments and calculate duration</span><span class="node-output">Output <b>Treatment, location and service hours</b></span></span></a>
+<a class="flow-feed" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/docs/INPUTS.md"><span>Spatial inputs</span>Road graph + milepost coordinates</a>
+<a class="workflow-node " href="#stage-network" data-workflow-target="stage-network"><span class="node-glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 15 32 7 54 22 45 51 18 55 10 15 45 51M32 7l-14 48M10 15l44 7"/><path class="glyph-accent" d="m10 15 22-8 22 15-9 29"/><circle cx="10" cy="15" r="4"/><circle cx="32" cy="7" r="4"/><circle cx="54" cy="22" r="4"/><circle cx="45" cy="51" r="4"/></svg></span><span class="node-copy"><strong>Network preparation</strong><span>Resolve direction and connect task endpoints</span><span class="node-output">Output <b>Directed travel inputs</b></span></span></a>
+</div><div class="paper-path"><p class="flow-group-label">Paper model</p><a class="workflow-node paper-node" href="#paper" data-workflow-target="paper"><span class="node-glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="28" cy="26" r="20"/><path d="M28 12v15l10 6M35 54h23M39 45h19M43 36h15"/><path class="glyph-accent" d="M8 26a20 20 0 0 1 20-20"/></svg></span><span class="node-copy"><strong>Route scheduling</strong><span>Sequence tasks within service-start windows</span><span class="node-output">Output <b>Vehicle routes and service times</b></span></span></a></div><a class="workflow-download text-link" href="assets/maintenance-workflow.svg?v=da1af4498eba" target="_blank" rel="noopener">Open the workflow diagram</a></nav>
     <div class="explorer" data-tabs>
       <div class="tab-list js-only" aria-label="Workflow stages"><button type="button" data-tab="stage-records">Engineering records</button><button type="button" data-tab="stage-tasks">Maintenance tasks</button><button type="button" data-tab="stage-network">Road-network inputs</button><button type="button" data-tab="stage-scheduling">Paper scheduling</button></div>
       <div class="stage-panel" id="stage-records" data-panel>
         <div><span class="badge">Python · Data preparation</span><h3>Record matching and normalisation</h3><p>Match inspection intervals to each road section, then reconcile condition indices, distress descriptions, road class, traffic records and mileposts. Source-aware coordinate matching keeps different roads and projects separate.</p></div>
-        <div class="stage-meta"><span class="small-label">Inputs → outputs</span><p>Inspection and project tables → matched records and normalised fields</p><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/workbook_adapters.py">Workbook input adapters</a><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/Match_Segments_And_Performance_Metrics.py">Interval-matching module</a></div>
+        <div class="stage-meta"><div class="stage-visual"><svg viewBox="0 0 540 100" role="img" aria-label="Illustration of inspection intervals overlapping a maintenance section"><text x="8" y="24">Inspections</text><path d="M180 20h330M180 66h330"/><rect class="record-interval" x="204" y="9" width="98" height="22"/><rect class="record-interval" x="322" y="9" width="124" height="22"/><rect class="matched-interval" x="258" y="55" width="172" height="22"/><text x="8" y="71">Work section</text><path class="match-guide" d="M258 9v68M430 9v68"/></svg><p class="technical-note">Match records by road and overlapping milepost interval.</p></div><span class="small-label">Inputs → outputs</span><p>Inspection and project tables → matched records and normalised fields</p><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/workbook_adapters.py">Workbook input adapters</a><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/Match_Segments_And_Performance_Metrics.py">Interval-matching module</a></div>
       </div>
       <div class="stage-panel" id="stage-tasks" data-panel>
         <div><span class="badge">Python · Treatment rules</span><h3>Treatment selection and service duration</h3><p>Group maintenance records, score applicable treatments, look up pretreatment and construction procedures, and calculate service duration. Highest-score candidates are retained; configured cost orders ties.</p></div>
-        <div class="stage-meta"><span class="small-label">Inputs → outputs</span><p>Condition, distress, road class and traffic → treatment candidates, task locations and service hours</p><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/decision_tree_MR.py">Treatment-selection rules</a><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/procedure_times.py">Service-duration calculations</a></div>
+        <div class="stage-meta"><div class="stage-visual"><span class="technical-label">Treatment suitability</span><div class="rule-components"><span>Road class</span><b>+</b><span>Traffic</span><b>+</b><span>Distress</span></div><p>Highest-score candidates are retained; comparative cost orders ties.</p><div class="attribute-strip"><span>Treatment</span><span>Procedures</span><span>Service duration (h)</span></div></div><span class="small-label">Inputs → outputs</span><p>Condition, distress, road class and traffic → treatment candidates, task locations and service hours</p><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/decision_tree_MR.py">Treatment-selection rules</a><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/procedure_times.py">Service-duration calculations</a></div>
       </div>
       <div class="stage-panel" id="stage-network" data-panel>
         <div><span class="badge">Python · Geographic preparation</span><h3>Task locations and directed travel</h3><p>Interpolate milepost coordinates, calculate endpoint shortest paths, and resolve each task’s entry and exit. Task arcs connect the depot to an entry, an exit to the next entry, and an exit back to the depot.</p></div>
-        <div class="stage-meta"><span class="small-label">Inputs → outputs</span><p>Road geometry, GraphML and task endpoints → directed travel times and coordinates</p><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/interpolate_milestones.py">Milepost interpolation</a><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/task_topology.py">Task-network assembly</a></div>
+        <div class="stage-meta"><div class="stage-visual"><span class="technical-label">Task-to-task travel</span><div class="connection-equation"><span>Exit of task <i>i</i></span><span class="connection-arrow" aria-hidden="true">→</span><span>Entry of task <i>j</i></span></div><p>Shortest paths follow the directed road graph.</p><div class="travel-equation">Travel time (h) = distance (km) / 60</div><p class="technical-note">60 km/h is the current code’s assumed travel speed.</p></div><span class="small-label">Inputs → outputs</span><p>Road geometry, GraphML and task endpoints → directed travel times and coordinates</p><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/interpolate_milestones.py">Milepost interpolation</a><a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/task_topology.py">Task-network assembly</a></div>
       </div>
       <div class="stage-panel" id="stage-scheduling" data-panel>
         <div><span class="badge badge-paper">Paper · Scheduling method</span><h3>Routing under operating constraints</h3><p>The paper models execution as a vehicle routing problem with time windows (VRPTW), using the entry–maintenance–exit representation and a branch-and-price method to study route plans under work-hour policies.</p></div>
-        <div class="stage-meta"><span class="small-label">Research scope</span><p>The paper specifies the routing formulation, operating windows and branch-and-price algorithm.</p><a class="text-link" href="#paper">Explore the paper’s model</a></div>
+        <div class="stage-meta"><div class="stage-visual"><span class="technical-label">Scheduling inputs</span><div class="attribute-strip"><span>Directed travel</span><span>Service duration</span><span>Start-time windows</span></div><p>The paper’s VRPTW assigns each service entity to a depot-based route.</p><a class="text-link" href="#paper">Inspect the task-to-route model</a></div><span class="small-label">Research scope</span><p>The paper specifies the routing formulation, operating windows and branch-and-price algorithm.</p><a class="text-link" href="#paper">Explore the paper’s model</a></div>
       </div>
     </div>
-    </details>
+    </div>
     <aside class="implementation-note"><h3>Task grouping</h3><p>The current code groups each carriageway side by start milepost, using a span strictly below 4 km from the first segment’s start; treatment is chosen afterward. The paper groups neighbouring sections needing the same treatment with an endpoint gap of at most 4 km. Reproducing the case study requires the paper’s grouping rule. <a class="text-link" href="https://github.com/scholarhaozheng/Decision_Making_for_Pavement_Maintenance_Strategies_and_a_VRP_Model_for_Execution/blob/master/docs/MODULES.md#current-grouping-rule">Read the grouping specification</a>.</p></aside>
   </section>
 
@@ -114,28 +268,31 @@
     </div>
   </section>
 
-  <section class="section wrap" id="paper" aria-labelledby="paper-title">
-    <div class="section-heading"><div><p class="eyebrow">Scheduling model</p><h2 id="paper-title">Vehicle routing with time windows</h2></div><p>The model addresses the execution of defined maintenance tasks. Directed access, travel between sites and allowable service-start periods determine which tasks can share a route.</p></div>
-    <div class="paper-method">
-      <article><span class="method-label">Represent the work</span><h3>Entry, service and exit</h3><p>Each task has an entry node, a service node and an exit node. Transfer travel connects the depot or the preceding task’s exit to the next entry. The two internal arcs have zero travel time; the service node carries the maintenance duration and its allowable service-start window.</p></article>
-      <article><span class="method-label">Formulate the routes</span><h3>Minimise travel cost</h3><p>The paper formulates an uncapacitated vehicle routing problem with time windows (VRPTW). It minimises total road-network travel cost while serving every task exactly once. Vehicles leave and return to the depot, following each task’s entry–service–exit sequence. Service durations and allowable start times constrain route feasibility.</p></article>
-      <article><span class="method-label">Solve the formulation</span><h3>Branch-and-price</h3><p>A set-partitioning master problem selects routes to cover all tasks. Column generation solves its relaxation; an elementary resource-constrained shortest-path pricing problem generates feasible routes with negative reduced cost. Arc-flow branching enforces integrality when the relaxation is fractional.</p></article>
+  <section class="model-section" id="paper" aria-labelledby="paper-title"><div class="wrap section">
+    <div class="section-heading"><div><p class="eyebrow">The paper’s routing model</p><h2 id="paper-title">The task-to-route model</h2></div><p>A site has an entry, an operation and an exit. This representation separates on-site work from the travel that connects tasks.</p></div>
+    <div class="model-layout">
+      <div class="service-demo" id="service-model" tabindex="-1" data-selected-task="A">
+        <div class="service-demo-head"><div><span class="technical-label">Entry–service–exit</span><h3>One task, three nodes</h3></div><div class="service-task-controls js-only" role="group" aria-label="Choose a maintenance task"><button type="button" data-service-task="A" aria-pressed="true">A</button><button type="button" data-service-task="B" aria-pressed="false">B</button><button type="button" data-service-task="C" aria-pressed="false">C</button></div></div>
+        <svg class="service-triplet" viewBox="0 0 560 200" role="img" aria-label="Entry and exit nodes connect to the maintenance node with zero internal travel time"><defs><marker id="triplet-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 6 4 1 7" fill="none" stroke="currentColor" stroke-width="1.3"/></marker></defs><path class="triplet-arc" d="M105 105H232" marker-end="url(#triplet-arrow)"/><path class="triplet-arc" d="M328 105H455" marker-end="url(#triplet-arrow)"/><circle class="access-node" cx="76" cy="105" r="28"/><circle class="access-node" cx="484" cy="105" r="28"/><rect class="maintenance-node" x="240" y="69" width="80" height="72" rx="14"/><text class="triplet-node-label" id="service-entry-label" x="76" y="112">v₂</text><text class="triplet-node-label" id="service-node-label" x="280" y="114">A</text><text class="triplet-node-label" id="service-exit-label" x="484" y="112">v₄</text><text class="triplet-role" x="76" y="167">Entry</text><text class="triplet-role" x="280" y="167">Maintenance</text><text class="triplet-role" x="484" y="167">Exit</text><text class="arc-time" x="170" y="79">0 h travel</text><text class="arc-time" x="390" y="79">0 h travel</text></svg>
+        <p class="service-attributes-note">At the service node: duration and allowable start time.</p><p id="service-direction" class="service-direction" aria-live="polite" aria-atomic="true">Task A: v₂ → A → v₄</p><noscript><p>A: v₂ → A → v₄. B: v₄ → B → v₂. C: v₅ → C → v₆.</p></noscript><p class="service-explanation">The two internal arcs contribute no travel time. The maintenance duration and service-start window are assigned to the service node.</p>
+      </div>
+      <div class="model-formulation"><span class="technical-label">Uncapacitated VRPTW</span><h3>Which tasks can share a route?</h3><dl><div><dt>Objective</dt><dd>Minimise total road-network travel cost.</dd></div><div><dt>Coverage</dt><dd>Serve every task exactly once.</dd></div><div><dt>Vehicle movement</dt><dd>Leave and return to the depot; follow each task’s entry–service–exit sequence.</dd></div><div><dt>Timing</dt><dd>Respect service durations and allowable service-start windows.</dd></div></dl></div>
     </div>
-    <div class="paper-scope"><p>The <a class="text-link" href="https://doi.org/10.1080/10298436.2026.2708283">paper</a> gives the formulation and solution method. The public repository provides the preceding task and network preparation modules, rather than an executable routing solver.</p></div>
-  </section>
+    <div class="solver-heading"><div><span class="technical-label">Solution method</span><h3>Branch-and-price</h3></div><p>Column generation alternates between the master and pricing problems. Select a component to inspect its role.</p></div>
+    <div class="solver-flow"><details class="solver-step"><summary><span>Restricted master</span><strong>Select routes</strong></summary><p>A set-partitioning master problem selects routes to cover all tasks. Column generation solves the linear relaxation using a restricted set of route columns.</p></details><details class="solver-step"><summary><span>Pricing problem</span><strong>Generate routes</strong></summary><p>An elementary resource-constrained shortest-path problem generates feasible routes with negative reduced cost for the master problem.</p></details><details class="solver-step"><summary><span>Arc-flow branching</span><strong>Enforce integrality</strong></summary><p>Branching resolves fractional solutions of the master relaxation. The paper develops the column-generation and branching procedures within a branch-and-price search.</p></details></div>
+    <p class="model-reference">The formulation and solution method are described in the <a href="https://doi.org/10.1080/10298436.2026.2708283">published paper</a>. The public repository contains the preceding preparation modules.</p>
+  </div></section>
 
   <section class="case-section" id="case-study" aria-labelledby="case-title">
     <div class="wrap section">
+      <div class="section-heading"><div><p class="eyebrow">Case study · Zheng et al. (2026)</p><h2 id="case-title">From project records<br><em>to a route schedule.</em></h2></div><p>The paper follows the transformation from planned maintenance projects to lane- or carriageway-specific service entities.</p></div>
+      <div class="case-metrics" aria-label="Case-study data"><div><strong>16</strong><span>Planned projects</span></div><div><strong>89</strong><span>Grouped tasks</span></div><div><strong>97</strong><span>Service entities</span></div><div><strong>35</strong><span>Routes in the selected solution</span></div></div>
       <div class="case-layout">
-        <div class="case-copy"><p class="eyebrow">Case study · Zheng et al. (2026)</p><h2 id="case-title">From projects to service routes</h2><p class="case-intro">The case study groups maintenance sections into tasks, then expands them into lane- or carriageway-specific service entities for routing.</p>
-          <ol class="case-counts"><li><strong>16</strong><div><h3>Planned projects</h3><p>Projects in the maintenance programme.</p></div></li><li><strong>89</strong><div><h3>Grouped tasks</h3><p>Sections assembled into maintenance work.</p></div></li><li><strong>97</strong><div><h3>Service entities</h3><p>After lane- or carriageway-specific expansion.</p></div></li></ol>
-          <div class="route-fact"><strong>35</strong><div><h3>Nonempty routes</h3><p>Selected daytime-control (<span class="mono">SIMILAR</span>) solution.</p></div></div>
-          <p class="case-note">The route count describes the selected schedule, not a proven minimum fleet.</p>
-        </div>
-        <figure class="case-figure"><a class="figure-link" href="assets/case-study-routes.png" data-figure data-title="Daytime-control (SIMILAR) case-study routes" data-caption="Selected daytime-control (SIMILAR) solution from Zheng et al. (2026): 35 nonempty routes and 97 service entities. Colours distinguish routes; the red star marks the depot. The route count is not a proven minimum fleet."><img src="assets/case-study-routes.png" width="1309" height="1500" alt="Case-study map showing 35 differently coloured routes, 97 numbered service entities, a red-star depot, and the route legend on the right." loading="lazy"><span class="image-action">View full map</span></a><figcaption><span class="caption-label">Daytime-control / SIMILAR</span> Colours distinguish vehicle routes; the red star marks the depot. Select the map to inspect service labels and the route legend.</figcaption></figure>
+        <div class="case-copy"><span class="technical-label">Reading the route map</span><h3>Daytime-control scheduling</h3><p><span class="mono">SIMILAR</span> is the paper’s baseline daytime-control scenario. Its service-start windows are generated deterministically for policy comparison because observed task-specific windows were unavailable.</p><p>The policy favours daytime service but permits some service intervals to extend into the night.</p><p class="case-note">The 35 nonempty routes describe the selected schedule, not a proven minimum fleet.</p><a class="text-link" href="#case-map">Inspect the route map</a></div>
+        <figure class="case-figure" id="case-map"><a class="figure-link" href="assets/case-study-routes.png" data-figure data-title="Daytime-control (SIMILAR) case-study routes" data-caption="Selected daytime-control (SIMILAR) solution from Zheng et al. (2026): 35 nonempty routes and 97 service entities. Colours distinguish routes; the red star marks the depot. The route count is not a proven minimum fleet."><img src="assets/case-study-routes.png" width="1309" height="1500" alt="Case-study map showing 35 differently coloured routes, 97 numbered service entities, a red-star depot, and the route legend on the right." loading="lazy"><span class="image-action">View full map</span></a><figcaption><span class="caption-label">Daytime-control / SIMILAR</span> Colours distinguish vehicle routes; the red star marks the depot. Select the map to inspect service labels and the route legend.</figcaption></figure>
       </div>
       <div class="case-context">
-        <div><h3>How to read this scenario</h3><p><span class="mono">SIMILAR</span> is the paper’s baseline daytime-control scenario. Its service-start windows are generated deterministically for policy comparison because observed task-specific windows were unavailable. The policy favours daytime service but permits some service intervals to extend into the night.</p><p>The emissions comparison covers vehicle travel. It excludes on-site treatment energy and is not a pavement life-cycle assessment.</p></div>
+        <div><h3>Operational comparisons</h3><p>The case study examines changes in work-hour policies, service duration, priority requirements and assumed resource limits.</p><p>The emissions comparison covers vehicle travel. It excludes on-site treatment energy and is not a pavement life-cycle assessment.</p></div>
         <table class="case-questions"><caption>Operational questions examined in the paper</caption><thead><tr><th scope="col">Analysis</th><th scope="col">Scheduling measures</th></tr></thead><tbody><tr><th scope="row">Work-hour policy</th><td>Route count, service timing and nighttime-task share</td></tr><tr><th scope="row">Service duration</th><td>Route count, workload and routes above the workload benchmark</td></tr><tr><th scope="row">Priority and resource checks</th><td>Priority completion; feasible route slots by class under assumed resource caps</td></tr><tr><th scope="row">Travel-related assessment</th><td>Distance, fuel use and travel-related CO₂</td></tr></tbody></table>
       </div>
     </div>

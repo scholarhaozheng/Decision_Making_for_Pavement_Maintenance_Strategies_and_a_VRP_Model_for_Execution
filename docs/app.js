@@ -2,6 +2,24 @@
 
 document.documentElement.classList.add("js");
 
+const workflowPanels = new Set(["stage-records", "stage-tasks", "stage-network", "stage-scheduling"]);
+const workflowLinks = Array.from(document.querySelectorAll("a[data-workflow-target]"));
+const panelControls = new Map();
+function markWorkflow(panelId) {
+  if (!workflowPanels.has(panelId)) return;
+  const target = panelId === "stage-scheduling" ? "paper" : panelId;
+  workflowLinks.forEach((link) => {
+    const active = link.dataset.workflowTarget === target;
+    link.classList.toggle("is-active", active);
+    if (active && link.closest(".workflow-map")) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+function writeFragment(id, replace = false) {
+  if (location.hash === `#${id}`) return;
+  history[replace ? "replaceState" : "pushState"](history.state, "", `#${id}`);
+}
+
 // Keep every panel readable if scripting is unavailable.
 document.querySelectorAll("[data-tabs]").forEach((group, groupIndex) => {
   const list = group.querySelector(".tab-list");
@@ -9,13 +27,15 @@ document.querySelectorAll("[data-tabs]").forEach((group, groupIndex) => {
   const vertical = list.classList.contains("example-tabs");
   list.setAttribute("role", "tablist");
   list.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
-  const select = (selected, focus = false) => {
+  const select = (selected, focus = false, updateAddress = false) => {
     tabs.forEach((tab) => {
       const active = tab === selected;
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
       document.getElementById(tab.dataset.tab).hidden = !active;
     });
+    markWorkflow(selected.dataset.tab);
+    if (updateAddress && workflowPanels.has(selected.dataset.tab)) writeFragment(selected.dataset.tab, true);
     if (focus) selected.focus({ preventScroll: true });
   };
   tabs.forEach((tab, index) => {
@@ -26,7 +46,8 @@ document.querySelectorAll("[data-tabs]").forEach((group, groupIndex) => {
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", tab.id);
     panel.tabIndex = 0;
-    tab.addEventListener("click", () => select(tab));
+    panelControls.set(panel.id, { panel, select: () => select(tab) });
+    tab.addEventListener("click", () => select(tab, false, true));
     tab.addEventListener("keydown", (event) => {
       let next;
       if (event.key === (vertical ? "ArrowDown" : "ArrowRight")) next = (index + 1) % tabs.length;
@@ -35,12 +56,128 @@ document.querySelectorAll("[data-tabs]").forEach((group, groupIndex) => {
       if (event.key === "End") next = tabs.length - 1;
       if (next !== undefined) {
         event.preventDefault();
-        select(tabs[next], true);
+        select(tabs[next], true, true);
       }
     });
   });
   select(tabs[0]);
 });
+
+function ordinaryLinkClick(event) {
+  return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+}
+function revealTarget(id) {
+  const panelId = id === "paper" ? "stage-scheduling" : id;
+  panelControls.get(panelId)?.select();
+  const target = document.getElementById(id);
+  for (let ancestor = target?.parentElement; ancestor; ancestor = ancestor.parentElement) {
+    if (ancestor.tagName === "DETAILS") ancestor.open = true;
+  }
+  return target;
+}
+function moveToTarget(target, focus = false, smooth = false) {
+  if (!target) return;
+  if (focus) {
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+  target.scrollIntoView({
+    block: "start",
+    behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant",
+  });
+}
+function followFragment(event, id) {
+  if (!ordinaryLinkClick(event)) return false;
+  const target = revealTarget(id);
+  if (!target) return false;
+  event.preventDefault();
+  cancelAnimationFrame(fragmentFrame);
+  writeFragment(id);
+  moveToTarget(target, event.detail === 0, true);
+  return true;
+}
+workflowLinks.forEach((link) => {
+  link.addEventListener("click", (event) => followFragment(event, link.dataset.workflowTarget));
+});
+
+let fragmentFrame;
+function restoreFragment() {
+  cancelAnimationFrame(fragmentFrame);
+  const id = location.hash.slice(1);
+  if (!id) {
+    panelControls.get("stage-records")?.select();
+    return;
+  }
+  const target = revealTarget(id);
+  if (panelControls.has(id) || id === "paper") {
+    fragmentFrame = requestAnimationFrame(() => moveToTarget(target));
+  }
+}
+window.addEventListener("hashchange", restoreFragment);
+window.addEventListener("popstate", restoreFragment);
+restoreFragment();
+
+const heroNetwork = document.querySelector(".hero-network");
+const layerButtons = Array.from(document.querySelectorAll("button[data-network-layer]"));
+function selectNetworkLayer(layer) {
+  if (!heroNetwork || !["all", "service", "transfer", "depot"].includes(layer)) return;
+  heroNetwork.dataset.layer = layer;
+  layerButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.networkLayer === layer));
+  });
+}
+layerButtons.forEach((button) => {
+  button.addEventListener("click", () => selectNetworkLayer(button.dataset.networkLayer));
+});
+selectNetworkLayer(heroNetwork?.dataset.layer || "all");
+
+const serviceTasks = {
+  A: { entry: "v₂", exit: "v₄" },
+  B: { entry: "v₄", exit: "v₂" },
+  C: { entry: "v₅", exit: "v₆" },
+};
+const serviceDemo = document.querySelector(".service-demo");
+const serviceLinks = Array.from(document.querySelectorAll("a[data-service-task]"));
+const serviceButtons = Array.from(document.querySelectorAll("button[data-service-task]"));
+const linkedTask = new URLSearchParams(location.search).get("task");
+let selectedTask = Object.hasOwn(serviceTasks, linkedTask) ? linkedTask : serviceDemo?.dataset.selectedTask || "A";
+let hoveredTask;
+let focusedTask;
+function showActiveTask() {
+  const task = hoveredTask || focusedTask || selectedTask;
+  [heroNetwork, heroNetwork?.querySelector("svg")].filter(Boolean).forEach((figure) => {
+    figure.dataset.activeTask = task;
+  });
+}
+function selectServiceTask(task) {
+  const data = serviceTasks[task];
+  if (!data || !serviceDemo) return;
+  selectedTask = task;
+  serviceDemo.dataset.selectedTask = task;
+  document.getElementById("service-entry-label").textContent = data.entry;
+  document.getElementById("service-node-label").textContent = task;
+  document.getElementById("service-exit-label").textContent = data.exit;
+  document.getElementById("service-direction").textContent = `Task ${task}: ${data.entry} → ${task} → ${data.exit}`;
+  serviceButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.serviceTask === task));
+  });
+  showActiveTask();
+}
+serviceButtons.forEach((button) => {
+  button.addEventListener("click", () => selectServiceTask(button.dataset.serviceTask));
+});
+serviceLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!ordinaryLinkClick(event)) return;
+    selectServiceTask(link.dataset.serviceTask);
+    followFragment(event, link.getAttribute("href").slice(1));
+  });
+  link.addEventListener("pointerenter", () => { hoveredTask = link.dataset.serviceTask; showActiveTask(); });
+  link.addEventListener("pointerleave", () => { hoveredTask = undefined; showActiveTask(); });
+  link.addEventListener("focus", () => { focusedTask = link.dataset.serviceTask; showActiveTask(); });
+  link.addEventListener("blur", () => { focusedTask = undefined; showActiveTask(); });
+});
+selectServiceTask(selectedTask);
 
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.getElementById("site-nav");
