@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="group" aria-labelledby="title description">
+  <title id="title">Maintenance task preparation and the paper's routing model</title>
+  <desc id="description">The public Python modules match engineering records, generate treatment and service attributes, and prepare directed road-network inputs. The paper's separate scheduling model uses task and travel data with service-start windows in a VRPTW formulation solved by branch-and-price. Its routing solver is not included in the repository.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#35615f" stroke-width="1.3"/></marker>
+  </defs>
+  <rect width="1280" height="640" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#1d3439">
+    <g font-size="17" font-weight="600" letter-spacing="1.5">
+      <text x="40" y="39" fill="#35615f">PUBLIC PYTHON MODULES</text>
+      <text x="980" y="39">PAPER MODEL</text>
+    </g>
+    <path d="M40 57H912M980 57H1240" fill="none" stroke="#35615f" stroke-width="1.5"/>
+    <path d="M946 57V606" fill="none" stroke="#b6c4c3" stroke-width="1"/>
+    <g font-size="28" font-weight="600">
+      <text x="40" y="106">Inspection</text><text x="40" y="141">records</text>
+      <text x="344" y="106">Maintenance</text><text x="344" y="141">tasks</text>
+      <text x="648" y="106">Network</text><text x="648" y="141">preparation</text>
+      <text x="980" y="106">Route</text><text x="980" y="141">scheduling</text>
+    </g>
+    <g fill="none" stroke="#35615f" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M279 123H320"/><path d="M583 123H624"/><path d="M881 123H956" stroke-dasharray="5 5"/>
+    </g>
+    <g font-size="14" font-weight="600" letter-spacing="1.4" fill="#647575">
+      <text x="40" y="195">INPUT</text><text x="344" y="195">INPUT</text><text x="648" y="195">INPUT</text><text x="980" y="195">INPUT</text>
+    </g>
+    <g font-size="21">
+      <text x="40" y="228">Condition and distress</text><text x="40" y="258">Road class and traffic</text><text x="40" y="288">Milepost intervals</text>
+      <text x="344" y="228">Section records</text><text x="344" y="258">Treatment rules</text><text x="344" y="288">Procedure tables</text>
+      <text x="648" y="228">Task endpoints</text><text x="648" y="258">Milepost coordinates</text><text x="648" y="288">Directed road graph</text>
+      <text x="980" y="228">Task and travel data</text><text x="980" y="258">Service-start windows</text>
+    </g>
+    <path d="M40 315H1240" fill="none" stroke="#d5dedb" stroke-width="1"/>
+    <g font-size="14" font-weight="600" letter-spacing="1.4" fill="#647575">
+      <text x="40" y="349">METHOD</text><text x="344" y="349">METHOD</text><text x="648" y="349">METHOD</text><text x="980" y="349">METHOD</text>
+    </g>
+    <g font-size="21">
+      <text x="40" y="382">Match road intervals</text><text x="40" y="412">Normalise source records</text>
+      <text x="344" y="382">Group and select treatments</text><text x="344" y="412">Calculate service duration</text>
+      <text x="648" y="382">Map task endpoints</text><text x="648" y="412">Find directed shortest paths</text>
+      <text x="980" y="382">VRPTW formulation</text><text x="980" y="412">Branch-and-price</text>
+    </g>
+    <path d="M40 442H1240" fill="none" stroke="#d5dedb" stroke-width="1"/>
+    <g font-size="14" font-weight="600" letter-spacing="1.4" fill="#647575">
+      <text x="40" y="476">OUTPUT</text><text x="344" y="476">OUTPUT</text><text x="648" y="476">OUTPUT</text><text x="980" y="476">OUTPUT</text>
+    </g>
+    <g font-size="21" fill="#255452">
+      <text x="40" y="509">Matched section records</text>
+      <text x="344" y="509">Treatment and task attributes</text><text x="344" y="539">Service duration (h)</text>
+      <text x="648" y="509">Task entry / exit identifiers</text><text x="648" y="539">Directed travel times (h)</text>
+      <text x="980" y="509">Route assignments</text><text x="980" y="539">Service start times</text>
+    </g>
+    <path d="M980 563H1240" fill="none" stroke="#d5dedb" stroke-width="1"/>
+    <g font-size="17" fill="#5b6d6c"><text x="980" y="589">Routing solver not included</text><text x="980" y="613">in the Python repository.</text></g>
+  </g>
+<style>.workflow-hotspot rect{fill:transparent;stroke:transparent;stroke-width:2}.workflow-hotspot{cursor:pointer;outline:none}.workflow-hotspot:hover rect,.workflow-hotspot:focus-visible rect{fill:#4a927a;fill-opacity:.06;stroke:#39705e;stroke-dasharray:6 4}</style>
+<a class="workflow-hotspot" href="../index.html#stage-records" tabindex="0" aria-label="View inspection-record matching"><title>View inspection-record matching</title><rect x="24" y="72" width="304" height="548" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#stage-tasks" tabindex="0" aria-label="View maintenance-task generation"><title>View maintenance-task generation</title><rect x="328" y="72" width="304" height="548" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#stage-network" tabindex="0" aria-label="View network preparation"><title>View network preparation</title><rect x="632" y="72" width="304" height="548" rx="4"/></a>
+<a class="workflow-hotspot" href="../index.html#paper" tabindex="0" aria-label="View the routing model"><title>View the routing model</title><rect x="964" y="72" width="292" height="548" rx="4"/></a>
+</svg>

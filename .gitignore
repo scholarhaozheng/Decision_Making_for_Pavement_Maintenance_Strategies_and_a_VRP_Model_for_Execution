@@ -1,0 +1,20 @@
+# Generated task and network data
+pkl/
+milestone_line_xlsx/
+png/
+*.graphml
+*_sorted.*
+*_milestones.*
+xlsx/grouped_road_MR_missions.xlsx
+xlsx/topology_data.xlsx
+xlsx/topology_MR_data.xlsx
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+cache/
+logs/
